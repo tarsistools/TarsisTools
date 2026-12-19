@@ -173,13 +173,13 @@ Comprobación realizada antes de publicar (sin imprimir secretos):
 | Variables exportadas en la shell | No había `GITHUB_TOKEN` ni `POLAR_*` exportadas en el entorno de la sesión. |
 | Credenciales locales de TarsisTools | `~/.config/tarsis-tools/secrets.env` contiene `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `POLAR_ACCESS_TOKEN`, `POLAR_ORGANIZATION_ID`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` y `POLAR_SANDBOX_*` (vacías). Se leen por clave, nunca se copian al repositorio. |
 | GitHub | Token válido (`GET /user` → `tarsistools`). Repositorio `tarsistools/TarsisTools` publicado con rama `main`, etiqueta `v1.1` y release con DMG, ZIP y SHA-256 (la release histórica `v1.0` se conserva). |
-| Polar | Token válido. Organización `Tarsis Tools` (`ff1d1fc9-…`), estado **`created`**: falta completar payout/KYC y enviar a revisión en **Finance → Account**. Producto, precio de 19 €, beneficio de claves `AIRE` (2 activaciones) y Checkout Link creados y verificados por API. |
-| Checkout de Polar | El Checkout Link responde con la página del producto, pero muestra **«Payments are currently unavailable»** (`payment_ready: false`, `test_mode`) mientras la organización no esté aprobada. No se puede cobrar de verdad hasta completar esa verificación desde el dashboard de Polar. |
-| Sitio web | `tarsis-tools-web.tarsistools.workers.dev`: Aire añadido al catálogo y landing EN/ES. Mientras Polar no apruebe, la web ofrece la **descarga gratuita** y la **lista de espera de la Edición Piloto**; al pegar el Checkout Link en `config.js` y hacer push, los botones de compra se activan automáticamente. |
+| Polar | Token válido. Organización `Tarsis Tools` (`ff1d1fc9-…`) **aprobada y activa** (`status: active`, payout conectado por Stripe Connect Express). Producto renombrado a `Aire — Edición Piloto` (19 €, pago único), beneficio de claves `AIRE` (2 activaciones) y Checkout Link activos y verificados por API. |
+| Checkout de Polar | El Checkout Link abre la página de pago de Polar con `Aire — Edición Piloto` y el beneficio `Aire — Edición Piloto license key`; los pagos están disponibles. La compra real de prueba con el código de revisión 100 % aún está pendiente de ejecutar. |
+| Sitio web | `tarsis-tools-web.tarsistools.workers.dev`: **Aire v1.1** en el catálogo y landings EN/ES. La web ofrece la **descarga gratuita** de `Aire-1.1.zip` y la compra de la **Edición Piloto** con el checkout de Polar activo (`paid`). |
 | Cloudflare | El token de API guardado en `secrets.env` devuelve `Invalid API Token`; el despliegue del sitio sigue funcionando por Git (Cloudflare Workers Builds + Static Assets) al hacer push a `main`. |
 | Código de revisión | Existe un descuento del 100 % para pruebas del propietario (25 usos) en Polar; su código se guarda solo en la documentación privada del sitio web, no en este repositorio público. |
 
-> **Acción pendiente del propietario para cobrar:** en el dashboard de Polar, organización **Tarsis Tools** → **Finance → Account**, conectar Stripe Connect Express (payout), verificar el correo de soporte `tarsistools@gmail.com` y pulsar **Submit for review**. Cuando la organización pase a aprobada, pegar `https://buy.polar.sh/polar_cl_RHzwPDT7k1zEPTKGUMMhQeltez2sDfILl49e72D51vP` en `checkout.url` del producto `aire` en `config.js` del repositorio web y hacer push. La App ya está lista para activar claves reales.
+> **Estado de cobro:** la organización de Polar ya está aprobada y el Checkout Link (`https://buy.polar.sh/polar_cl_RHzwPDT7k1zEPTKGUMMhQeltez2sDfILl49e72D51vP`) está activo en `config.js` → `products.aire.checkout.url`. La App está lista para activar claves reales; queda como tarea del propietario canjear el código de descuento de revisión del 100 % (privado) y completar un pedido de prueba para verificar recibo, clave `AIRE-…` y activación en Aire → Ajustes → Licencia.
 
 ---
 
@@ -279,7 +279,7 @@ AIRE_DEBUG=1 "./dist/Aire.app/Contents/MacOS/Aire"  # diagnóstico en stdout
   - **Novedades v1.1:** marca simplificada a **Aire** en toda la app, el bundle (`Aire.app`), el DMG/ZIP (`Aire-1.1`), la documentación y la web; selector de idioma en **Ajustes › General** con inglés principal y español, italiano, ruso, francés, alemán y chino; 170 pruebas del núcleo en verde y validación del catálogo (492 claves por idioma, sin claves faltantes ni marcadores de formato incompatibles).
   - Cierre de app de prueba de ~4,5 GB desde el panel (verificado en la iteración funcional previa con el mismo motor de procesos/cierre); el motor de cierre y la limpieza profunda se mantienen cubiertos por las pruebas del núcleo y el código de `AppModel`.
 - **Capturas:** las 26 imágenes de `docs/capturas/` se generaron con el código final y datos reales del equipo en estados gratuito y Pro, claro y oscuro.
-- **Pendiente de verificación real:** la activación de una clave `AIRE-…` válida emitida por una compra real no puede probarse hasta que Polar apruebe la organización y permita completar un pedido; el producto, beneficio, precio, checkout y el cliente de licencias ya están creados y verificados por API.
+- **Pendiente de verificación real:** Polar ya está aprobada y el checkout activo; queda pendiente completar un pedido de prueba con el código de revisión 100 % del propietario para verificar recibo, clave `AIRE-…` y activación de extremo a extremo. Hasta ahora se probó la respuesta de error localizado con una clave inexistente (`LicenseError.notFound`) y el producto, beneficio, precio y checkout verificados por API.
 
 ---
 
@@ -295,7 +295,7 @@ AIRE_DEBUG=1 "./dist/Aire.app/Contents/MacOS/Aire"  # diagnóstico en stdout
 ## Limitaciones y distribución
 
 - **Firma ad-hoc, sin notarizar.** Para distribuir sin avisos de Gatekeeper: sustituir la firma de `build.sh` por una identidad `Developer ID Application`, activar hardened runtime si procede, notarizar con `notarytool` y grapar el ticket. La API histórica de Authorization Services puede requerir revisión bajo hardened runtime; `PurgeService` la aísla en un único archivo para sustituirla por un helper privilegiado si se distribuye en la Mac App Store.
-- **Polar debe aprobar la organización** para cobrar de verdad; hasta entonces el checkout muestra «Payments are currently unavailable» y la web funciona en modo freemium con lista de espera para la Edición Piloto.
+- **Polar está aprobada y el checkout activo**; la compra real de prueba sigue pendiente de ejecutar por el propietario.
 - **La inactividad se mide desde que Aire observa la app inactiva**, nunca desde su fecha de lanzamiento, para evitar falsos positivos.
 - **La caché no es memoria desperdiciada.** Vaciar cachés con `purge` puede no mejorar el rendimiento y no sustituye cerrar apps pesadas; Aire separa ambas acciones.
 - **Inicio al iniciar sesión:** funciona mejor con la app en `/Aplicaciones`; si se ejecuta desde `dist/` o una carpeta temporal, macOS puede devolver `notFound` o pedir aprobación y Aire lo indica en Ajustes.
