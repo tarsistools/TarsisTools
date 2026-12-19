@@ -32,7 +32,8 @@ Security › Open Anyway.
 Cache cleanup uses Apple's "purge" utility with administrator approval. Launch at
 login and notification permissions are granted from Settings.
 
-Privacy: Aire sends no data to the Internet and includes no telemetry.
+Privacy: no telemetry. Network connections are limited to Polar license validation
+and signed Sparkle update checks via GitHub.
 Project: https://github.com/tarsistools/TarsisTools
 
 ---
@@ -50,7 +51,8 @@ del Sistema › Privacidad y seguridad › Abrir igualmente.
 La limpieza de cachés usa la utilidad "purge" de macOS y pide autorización de administrador.
 El inicio automático y los permisos de notificaciones se conceden desde Ajustes.
 
-Privacidad: Aire no envía datos a Internet ni incluye telemetría.
+Privacidad: sin telemetría. Las conexiones de red se limitan a la validación de
+licencias con Polar y a las actualizaciones firmadas con Sparkle a través de GitHub.
 Proyecto: https://github.com/tarsistools/TarsisTools
 NOTE
 cat > "$STAGE/Lee antes de instalar.txt" <<NOTE
@@ -67,7 +69,8 @@ del Sistema › Privacidad y seguridad › Abrir igualmente.
 La limpieza de cachés usa la utilidad "purge" de macOS y pide autorización de administrador.
 El inicio automático y los permisos de notificaciones se conceden desde Ajustes.
 
-Privacidad: Aire no envía datos a Internet ni incluye telemetría.
+Privacidad: sin telemetría. Las conexiones de red se limitan a la validación de
+licencias con Polar y a las actualizaciones firmadas con Sparkle a través de GitHub.
 Proyecto: https://github.com/tarsistools/TarsisTools
 NOTE
 
