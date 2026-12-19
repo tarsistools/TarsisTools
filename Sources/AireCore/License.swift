@@ -7,8 +7,9 @@ public enum AppConfig {
     public static let brand = "Aire"
     public static let company = "TarsisTools"
     public static let edition = "Pilot Edition"
-    public static let version = "1.1"
+    public static let version = "1.2"
     public static let supportEmail = "tarsistools@gmail.com"
+    public static let companyWebsite = "https://tarsis-tools-web.tarsistools.workers.dev/es"
     public static let website = "https://tarsis-tools-web.tarsistools.workers.dev/aire/"
     /// Página de compra: la web abre el checkout de Polar cuando la organización esté aprobada.
     public static let purchaseURL = website

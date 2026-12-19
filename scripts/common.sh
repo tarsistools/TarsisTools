@@ -5,8 +5,8 @@
 set -euo pipefail
 
 AIRE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AIRE_VERSION="1.1"
-AIRE_BUILD_NUMBER="2"
+AIRE_VERSION="1.2"
+AIRE_BUILD_NUMBER="3"
 AIRE_BUNDLE_ID="com.tarsistools.aire"
 AIRE_APP_NAME="Aire"
 AIRE_EXECUTABLE_NAME="Aire"
@@ -112,10 +112,12 @@ aire_build_app() {
     while IFS= read -r line; do sources+=("$line"); done < <(aire_app_sources)
     "$AIRE_SWIFTC" "${AIRE_SWIFT_FLAGS[@]}" -swift-version 5 -target "$(aire_target "$arch")" \
         -O -parse-as-library -module-name Aire \
+        -F "$AIRE_ROOT/Vendor" \
         -I "$out/$arch" -L "$out/$arch" -lAireCore \
         "${sources[@]}" \
         -o "$out/$arch/Aire" \
         -framework AppKit -framework SwiftUI -framework Combine -framework Security \
         -framework ServiceManagement -framework UserNotifications -framework UniformTypeIdentifiers \
-        -framework Carbon
+        -framework Carbon -framework Sparkle \
+        -Xlinker -rpath -Xlinker @executable_path/../Frameworks
 }

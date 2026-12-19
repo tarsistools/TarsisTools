@@ -1715,7 +1715,7 @@ private struct AboutSettingsSection: View {
 
             VStack(alignment: .leading, spacing: 9) {
                 SettingsCardHeader(systemImage: "hand.raised.fill", title: L("Privacy and attribution"), tint: Theme.brass)
-                Text(L("Aire is a work by TarsisTools. It sends no data to any server, includes no analytics or advertising and requires no Accessibility permissions. Your preferences are stored only on your Mac. The only network connection happens when you activate, revalidate or deactivate a license against Polar's API; purchases are processed by Polar Software, Inc. as Merchant of Record. Cache cleanup uses the purge utility included in macOS and always asks for your authorization."))
+                Text(L("Aire is a work by TarsisTools. It sends no telemetry data, includes no analytics or advertising and requires no Accessibility permissions. Your preferences are stored only on your Mac. Network connections happen only to check for updates (Sparkle/GitHub) and when you activate, revalidate or deactivate a license against Polar's API; purchases are processed by Polar Software, Inc. as Merchant of Record. Cache cleanup uses the purge utility included in macOS and always asks for your authorization."))
                     .font(.aireBody(11.2, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .lineSpacing(1.8)
@@ -1725,6 +1725,31 @@ private struct AboutSettingsSection: View {
                     .foregroundStyle(Theme.textTertiary)
             }
             .cardStyle(padding: 15)
+
+            HStack(spacing: 8) {
+                AireSecondaryButton(
+                    title: L("Check for Updates…"),
+                    systemImage: "arrow.down.circle",
+                    tint: Theme.brass,
+                    height: 31,
+                    fontSize: 10.2,
+                    action: { UpdaterController.shared.checkForUpdates() }
+                )
+                AireSecondaryButton(
+                    title: L("Open Tarsis Tools website"),
+                    systemImage: "globe",
+                    tint: Theme.brass,
+                    height: 31,
+                    fontSize: 10.2,
+                    action: {
+                        if let url = URL(string: AppConfig.companyWebsite) {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }
+                )
+                Spacer()
+            }
+            .padding(.horizontal, 2)
 
             HStack {
                 AireSecondaryButton(

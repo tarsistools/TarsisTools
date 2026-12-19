@@ -15,7 +15,7 @@ Monitor y optimizador de memoria para macOS con cabina de aviación de los años
 </p>
 
 > **Repositorio:** [github.com/tarsistools/TarsisTools](https://github.com/tarsistools/TarsisTools)  
-> **Release v1.1 — Edición Piloto:** [Descargar](https://github.com/tarsistools/TarsisTools/releases/tag/v1.1) · [DMG](https://github.com/tarsistools/TarsisTools/releases/download/v1.1/Aire-1.1.dmg) · [ZIP](https://github.com/tarsistools/TarsisTools/releases/download/v1.1/Aire-1.1.zip)  
+> **Release v1.2 — Edición Piloto:** [Descargar](https://github.com/tarsistools/TarsisTools/releases/tag/v1.2) · [DMG](https://github.com/tarsistools/TarsisTools/releases/download/v1.2/Aire-1.2.dmg) · [ZIP](https://github.com/tarsistools/TarsisTools/releases/download/v1.2/Aire-1.2.zip)  
 > **Web:** [tarsis-tools-web.tarsistools.workers.dev/aire](https://tarsis-tools-web.tarsistools.workers.dev/aire/) · **Soporte:** `tarsistools@gmail.com`
 
 **Aire** es una app nativa de macOS que convierte la gestión de memoria en una cabina de aviación de los años veinte: un altímetro de latón, un registro de apps a bordo, una bitácora de vuelo y un boleto de la **Edición Piloto**. Es un producto de **TarsisTools**, 100 % local y sin telemetría.
@@ -108,7 +108,7 @@ Monitor y optimizador de memoria para macOS con cabina de aviación de los años
 | Gracia offline | 14 días |
 | Límite de activaciones | 2 Macs |
 
-La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppConfig`). La web tiene el Checkout Link activo en `config.js` → `products.aire.checkout.url` (estado efectivo `paid`): ofrece la descarga gratuita de `Aire-1.1.zip` y la compra de la Edición Piloto mediante Polar.
+La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppConfig`). La web tiene el Checkout Link activo en `config.js` → `products.aire.checkout.url` (estado efectivo `paid`): ofrece la descarga gratuita de `Aire-1.2.zip` y la compra de la Edición Piloto mediante Polar.
 
 ---
 
@@ -116,9 +116,9 @@ La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppCo
 
 ### Desde la release
 
-- **DMG:** descarga `Aire-1.1.dmg`, ábrelo y arrastra `Aire.app` a **Aplicaciones**.
-- **ZIP:** descarga `Aire-1.1.zip`, descomprímelo y arrastra la app a **Aplicaciones**.
-- **Verificación:** cada archivo tiene su `.sha256` en la release. En Terminal: `shasum -a 256 -c Aire-1.1.zip.sha256`.
+- **DMG:** descarga `Aire-1.2.dmg`, ábrelo y arrastra `Aire.app` a **Aplicaciones**.
+- **ZIP:** descarga `Aire-1.2.zip`, descomprímelo y arrastra la app a **Aplicaciones**.
+- **Verificación:** cada archivo tiene su `.sha256` en la release. En Terminal: `shasum -a 256 -c Aire-1.2.zip.sha256`.
 
 > **Firma ad-hoc:** la build se firma en modo ad-hoc y no está notarizada por Apple. La primera vez, macOS puede pedir confirmación: ábrela con **clic derecho › Abrir** o desde **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**. Para distribuir sin ese aviso hace falta Developer ID + notarización.
 
@@ -153,8 +153,8 @@ La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppCo
 
 ## Privacidad y seguridad
 
-- **Sin telemetría, cuentas, publicidad ni rastreadores.** No hay código de red salvo la validación de licencias.
-- **Conexiones de red:** solo `https://api.polar.sh` cuando el usuario activa, revalida o desactiva una licencia. La descarga y las compras se gestionan en GitHub y en el sitio web/Polar.
+- **Sin telemetría, cuentas, publicidad ni rastreadores.** El código de red solo se usa para la validación de licencias y las actualizaciones automáticas.
+- **Conexiones de red:** `https://api.polar.sh` cuando el usuario activa, revalida o desactiva una licencia, y GitHub (`raw.githubusercontent.com` y Releases) para comprobar e instalar actualizaciones con Sparkle. La descarga y las compras se gestionan en GitHub y en el sitio web/Polar.
 - **Sin permisos de Accesibilidad.** El atajo global usa Carbon. Las notificaciones se piden de forma perezosa cuando hacen falta y el aviso dentro del panel funciona aunque se denieguen.
 - **Autorización de administrador:** la contraseña se escribe en el diálogo de macOS; la App nunca la ve ni la guarda. Se usa Authorization Services de Apple y `/usr/sbin/purge`; `AuthorizationExecuteWithPrivileges` se invoca mediante `dlsym` por estar marcada como no disponible en Swift, con `osascript` como alternativa.
 - **Datos localizados:** preferencias en `UserDefaults` (`com.tarsistools.aire`); clave y activación en el Llavero (`com.tarsistools.aire.license`).
@@ -175,7 +175,7 @@ Comprobación realizada antes de publicar (sin imprimir secretos):
 | GitHub | Token válido (`GET /user` → `tarsistools`). Repositorio `tarsistools/TarsisTools` publicado con rama `main`, etiqueta `v1.1` y release con DMG, ZIP y SHA-256 (la release histórica `v1.0` se conserva). |
 | Polar | Token válido. Organización `Tarsis Tools` (`ff1d1fc9-…`) **aprobada y activa** (`status: active`, payout conectado por Stripe Connect Express). Producto renombrado a `Aire — Edición Piloto` (19 €, pago único), beneficio de claves `AIRE` (2 activaciones) y Checkout Link activos y verificados por API. |
 | Checkout de Polar | El Checkout Link abre la página de pago de Polar con `Aire — Edición Piloto` y el beneficio `Aire — Edición Piloto license key`; los pagos están disponibles. La compra real de prueba con el código de revisión 100 % aún está pendiente de ejecutar. |
-| Sitio web | `tarsis-tools-web.tarsistools.workers.dev`: **Aire v1.1** en el catálogo y landings EN/ES. La web ofrece la **descarga gratuita** de `Aire-1.1.zip` y la compra de la **Edición Piloto** con el checkout de Polar activo (`paid`). |
+| Sitio web | `tarsis-tools-web.tarsistools.workers.dev`: **Aire v1.2** en el catálogo y landings EN/ES. La web ofrece la **descarga gratuita** de `Aire-1.1.zip` y la compra de la **Edición Piloto** con el checkout de Polar activo (`paid`). |
 | Cloudflare | El token de API guardado en `secrets.env` devuelve `Invalid API Token`; el despliegue del sitio sigue funcionando por Git (Cloudflare Workers Builds + Static Assets) al hacer push a `main`. |
 | Código de revisión | Existe un descuento del 100 % para pruebas del propietario (25 usos) en Polar; su código se guarda solo en la documentación privada del sitio web, no en este repositorio público. |
 
@@ -257,10 +257,10 @@ AIRE_DEBUG=1 "./dist/Aire.app/Contents/MacOS/Aire"  # diagnóstico en stdout
 
 **Artefactos de `./build.sh`**
 
-- `dist/Aire.app` — app universal firmada en ad-hoc, `LSUIElement`, icono e `Info.plist` (`com.tarsistools.aire`, versión 1.1, build 2).
-- `dist/Aire-1.1.dmg` — imagen de disco comprimida con la app, acceso a `Aplicaciones` y nota de instalación.
-- `dist/Aire-1.1.zip` — app comprimida para descarga directa.
-- `dist/Aire-1.1.dmg.sha256` y `dist/Aire-1.1.zip.sha256` — huellas SHA-256.
+- `dist/Aire.app` — app universal firmada en ad-hoc, `LSUIElement`, icono e `Info.plist` (`com.tarsistools.aire`, versión 1.2, build 3).
+- `dist/Aire-1.2.dmg` — imagen de disco comprimida con la app, acceso a `Aplicaciones` y nota de instalación.
+- `dist/Aire-1.2.zip` — app comprimida para descarga directa.
+- `dist/Aire-1.2.dmg.sha256` y `dist/Aire-1.2.zip.sha256` — huellas SHA-256.
 
 **Nota sobre Command Line Tools:** si conviven `usr/include/swift/module.modulemap` y `bridging.modulemap`, `swiftc` falla con `redefinition of module 'SwiftBridging'`. `scripts/common.sh` detecta el caso y crea un `resource-dir` aislado con enlaces simbólicos en el directorio temporal, sin tocar el sistema; además usa el wrapper `/usr/bin/swiftc`.
 
@@ -301,7 +301,7 @@ AIRE_DEBUG=1 "./dist/Aire.app/Contents/MacOS/Aire"  # diagnóstico en stdout
 - **Inicio al iniciar sesión:** funciona mejor con la app en `/Aplicaciones`; si se ejecuta desde `dist/` o una carpeta temporal, macOS puede devolver `notFound` o pedir aprobación y Aire lo indica en Ajustes.
 - **Notificaciones:** dependen del permiso del Centro de notificaciones y de que la app se ejecute desde su bundle `.app`.
 - **Idioma:** interfaz disponible en inglés (principal), español, italiano, ruso, francés, alemán y chino; formatos numéricos adaptados al idioma activo y unidades binarias (GB = GiB).
-- **Sin actualizaciones automáticas:** las nuevas versiones se publican en GitHub Releases y en la web de TarsisTools.
+- **Actualizaciones automáticas con Sparkle:** la App comprueba el feed `appcast-aire.xml` en GitHub, verifica la firma EdDSA de la actualización y la instala sola; «Buscar actualizaciones…» está en el menú y en Ajustes › Acerca de. Las nuevas versiones se publican en GitHub Releases, en Polar y en la web de TarsisTools.
 
 ---
 

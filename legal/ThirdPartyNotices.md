@@ -33,7 +33,7 @@ Estos servicios se rigen por sus propios términos.
 
 ## 5. Componentes de código abierto
 
-La App **no incluye dependencias de terceros** de código abierto: no utiliza Electron, gestores de paquetes, frameworks externos ni librerías de análisis. Todo el código de la App y de su núcleo `AireCore` es propio de TarsisTools, salvo las APIs del sistema operativo mencionadas.
+La App incluye **Sparkle 2** (Sparkle Project, licencia MIT) para comprobar e instalar actualizaciones automáticas; el marco y su licencia se distribuyen con la App en `Sparkle.framework`. No utiliza Electron, gestores de paquetes ni librerías de análisis. El resto del código de la App y de su núcleo `AireCore` es propio de TarsisTools, salvo las APIs del sistema operativo mencionadas.
 
 ## 6. Datos de mercado y marcas de terceros
 

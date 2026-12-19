@@ -199,6 +199,10 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         settings.target = self
         menu.addItem(settings)
 
+        let updates = NSMenuItem(title: L("Check for Updates…"), action: #selector(menuCheckForUpdates), keyEquivalent: "")
+        updates.target = self
+        menu.addItem(updates)
+
         menu.addItem(.separator())
 
         let quit = NSMenuItem(title: L("Quit Aire"), action: #selector(menuQuit), keyEquivalent: "q")
@@ -225,6 +229,11 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
     @objc private func menuOpenSettings() {
         closePopover()
         model.openSettings()
+    }
+
+    @objc private func menuCheckForUpdates() {
+        closePopover()
+        UpdaterController.shared.checkForUpdates()
     }
 
     @objc private func menuQuit() {

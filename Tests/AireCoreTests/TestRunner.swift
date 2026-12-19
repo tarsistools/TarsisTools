@@ -398,7 +398,7 @@ group("Freemium, cuota diaria y configuración de licencia") {
 
     checkEqual(AppConfig.company, "TarsisTools", "atribución a TarsisTools")
     checkEqual(AppConfig.brand, "Aire", "marca comercial")
-    checkEqual(AppConfig.version, "1.1", "versión 1.1")
+    checkEqual(AppConfig.version, "1.2", "versión 1.2")
     checkEqual(AppConfig.polarOrganizationID, "ff1d1fc9-6f83-47bb-a8c6-1d4959c392ae", "organización Polar de TarsisTools")
     checkEqual(AppConfig.polarProductID.count, 36, "el producto Polar de Aire tiene un ID válido")
     checkEqual(AppConfig.polarLicenseBenefitID.count, 36, "el beneficio de licencias tiene un ID válido")

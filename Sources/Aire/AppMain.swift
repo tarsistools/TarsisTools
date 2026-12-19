@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        _ = UpdaterController.shared
         model = AppModel(preferences: prefs)
         statusController = StatusBarController(model: model, prefs: prefs)
 
@@ -126,6 +127,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         showSettings(section: .license, forceRecreate: true)
     }
 
+    @objc private func menuCheckForUpdates() {
+        UpdaterController.shared.checkForUpdates()
+    }
+
     private func showDashboard() {
         if dashboardController == nil {
             let controller = DashboardWindowController(model: model, prefs: prefs)
@@ -159,6 +164,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         licenseItem.target = self
         appMenu.addItem(licenseItem)
+        let updatesItem = NSMenuItem(
+            title: L("Check for Updates…"),
+            action: #selector(menuCheckForUpdates),
+            keyEquivalent: ""
+        )
+        updatesItem.target = self
+        appMenu.addItem(updatesItem)
         appMenu.addItem(.separator())
         appMenu.addItem(
             withTitle: L("Hide Aire"),

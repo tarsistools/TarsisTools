@@ -1,6 +1,6 @@
 # Contrato de licencia de usuario final (EULA) — Aire
 
-**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
+**Versión:** 1.2 · **Fecha:** 19 de diciembre de 2026
 **Licenciante:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire para macOS
 
 ## 1. Objeto y aceptación

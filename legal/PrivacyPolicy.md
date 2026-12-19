@@ -1,13 +1,13 @@
 # Política de privacidad — Aire
 
-**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
+**Versión:** 1.2 · **Fecha:** 19 de diciembre de 2026
 **Responsable:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire para macOS
 
 ## 1. Resumen
 
 **Aire es una aplicación local-first.** No incluye telemetría, analítica, publicidad, píxeles de seguimiento ni cuentas de usuario. No creamos perfiles sobre ti ni vendemos datos.
 
-La única conexión de red que realiza la App ocurre cuando **tú** activas, revalidas o desactivas una licencia de la Edición Piloto: la App envía la clave y los datos técnicos necesarios a la API pública de licencias de **Polar Software, Inc.** (`https://api.polar.sh`). La compra se gestiona en el sitio web de TarsisTools y en el checkout de Polar.
+La App realiza únicamente estas conexiones de red: (1) cuando **tú** activas, revalidas o desactivas una licencia de la Edición Piloto, envía la clave y los datos técnicos necesarios a la API pública de licencias de **Polar Software, Inc.** (`https://api.polar.sh`); y (2) comprueba automáticamente si hay actualizaciones (o cuando pulsas «Buscar actualizaciones…») consultando el feed de **Sparkle** alojado en GitHub (`raw.githubusercontent.com`) y descargando la nueva versión desde GitHub Releases si aceptas instalarla. La comprobación de actualizaciones no envía datos personales ni identificadores. La compra se gestiona en el sitio web de TarsisTools y en el checkout de Polar.
 
 ## 2. Datos que trata la App en tu Mac
 
