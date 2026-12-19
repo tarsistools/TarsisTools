@@ -1,5 +1,5 @@
 #!/bin/bash
-# Crea el DMG y el ZIP de Aire de TarsisTools con su app y un acceso a Aplicaciones.
+# Crea el DMG y el ZIP de Aire con su app y un acceso a Aplicaciones.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/common.sh
@@ -14,35 +14,71 @@ STAGE="$AIRE_TMP/dmg"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/${AIRE_APP_NAME}.app"
+ln -s /Applications "$STAGE/Applications"
 ln -s /Applications "$STAGE/Aplicaciones"
 
-# Nota breve para quien abra el DMG.
-cat > "$STAGE/Lee antes de instalar.txt" <<EOF
-AIRE DE TARSISTOOLS ${AIRE_VERSION} — Monitor y optimizador de memoria para macOS
+# Nota breve para quien abra el DMG (inglés principal + español).
+cat > "$STAGE/Read me first.txt" <<NOTE
+AIRE ${AIRE_VERSION} — Memory monitor and optimizer for macOS
 
-1. Arrastra "Aire de TarsisTools.app" a la carpeta Aplicaciones.
+1. Drag "Aire.app" to the Applications folder.
+2. Open it from Applications or Spotlight: it lives in the menu bar.
+3. Click the wind icon to open the panel; right-click for quick actions.
+
+Aire is ad-hoc signed (not notarized by Apple). On first launch macOS may ask for
+confirmation: open it with right-click › Open, or from System Settings › Privacy &
+Security › Open Anyway.
+
+Cache cleanup uses Apple's "purge" utility with administrator approval. Launch at
+login and notification permissions are granted from Settings.
+
+Privacy: Aire sends no data to the Internet and includes no telemetry.
+Project: https://github.com/tarsistools/TarsisTools
+
+---
+
+AIRE ${AIRE_VERSION} — Monitor y optimizador de memoria para macOS
+
+1. Arrastra "Aire.app" a la carpeta Aplicaciones.
 2. Ábrelo desde Aplicaciones o con Spotlight: vive en la barra de menús.
 3. Haz clic en el icono del viento para abrir el panel; clic derecho para accesos rápidos.
 
-Aire de TarsisTools está firmado en modo ad-hoc (no está notarizado por Apple). La primera
-vez, macOS puede pedirte confirmación: ábrelo con clic derecho › Abrir, o desde
-Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente.
+Aire está firmado en modo ad-hoc (no está notarizado por Apple). La primera vez,
+macOS puede pedirte confirmación: ábrelo con clic derecho › Abrir, o desde Ajustes
+del Sistema › Privacidad y seguridad › Abrir igualmente.
 
 La limpieza de cachés usa la utilidad "purge" de macOS y pide autorización de administrador.
 El inicio automático y los permisos de notificaciones se conceden desde Ajustes.
 
-Privacidad: Aire de TarsisTools no envía datos a Internet ni incluye telemetría.
+Privacidad: Aire no envía datos a Internet ni incluye telemetría.
 Proyecto: https://github.com/tarsistools/TarsisTools
-EOF
+NOTE
+cat > "$STAGE/Lee antes de instalar.txt" <<NOTE
+AIRE ${AIRE_VERSION} — Monitor y optimizador de memoria para macOS
 
-RELEASE_BASE="Aire-de-TarsisTools-${AIRE_VERSION}"
+1. Arrastra "Aire.app" a la carpeta Aplicaciones.
+2. Ábrelo desde Aplicaciones o con Spotlight: vive en la barra de menús.
+3. Haz clic en el icono del viento para abrir el panel; clic derecho para accesos rápidos.
+
+Aire está firmado en modo ad-hoc (no está notarizado por Apple). La primera vez,
+macOS puede pedirte confirmación: ábrelo con clic derecho › Abrir, o desde Ajustes
+del Sistema › Privacidad y seguridad › Abrir igualmente.
+
+La limpieza de cachés usa la utilidad "purge" de macOS y pide autorización de administrador.
+El inicio automático y los permisos de notificaciones se conceden desde Ajustes.
+
+Privacidad: Aire no envía datos a Internet ni incluye telemetría.
+Proyecto: https://github.com/tarsistools/TarsisTools
+NOTE
+
+RELEASE_BASE="Aire-${AIRE_VERSION}"
 DMG="$AIRE_ROOT/dist/${RELEASE_BASE}.dmg"
 ZIP="$AIRE_ROOT/dist/${RELEASE_BASE}.zip"
 rm -f "$DMG" "$ZIP" "$DMG.sha256" "$ZIP.sha256"
 
 echo "==> Creando ${RELEASE_BASE}.dmg"
 /usr/bin/hdiutil create \
-    -volname "${AIRE_APP_NAME} ${AIRE_VERSION}" \
+    -volname "Aire ${AIRE_VERSION}" \
     -srcfolder "$STAGE" \
     -ov -format UDZO -fs HFS+ \
     "$DMG" >/dev/null

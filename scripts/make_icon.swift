@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-// Genera el icono maestro de Aire de TarsisTools (1024×1024 PNG), edición de aviación de los años 20:
+// Genera el icono maestro de Aire (1024×1024 PNG), edición de aviación de los años 20:
 // cartel nocturno, rayos de sol, alas Art Déco de latón y rondana con el viento.
 // Uso: make_icon <ruta-de-salida.png>
 

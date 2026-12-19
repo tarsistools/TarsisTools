@@ -98,7 +98,7 @@ final class RunningAppsProvider {
             } else if let bundleID, !bundleID.isEmpty {
                 name = bundleID
             } else {
-                name = "Proceso \(pid)"
+                name = L("Process %d", pid)
             }
 
             let icon = app.icon

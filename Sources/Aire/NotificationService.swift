@@ -42,9 +42,19 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
         guard let center, !didConfigure else { return }
         didConfigure = true
         center.delegate = self
+        registerCategories(center: center)
+        refreshStatus()
+    }
 
-        let quit = UNNotificationAction(identifier: Self.quitAction, title: "Cerrar app", options: [])
-        let ignore = UNNotificationAction(identifier: Self.ignoreAction, title: "Ignorar", options: [])
+    /// Vuelve a registrar las acciones con los títulos del idioma activo.
+    func refreshCategories() {
+        guard didConfigure, let center else { return }
+        registerCategories(center: center)
+    }
+
+    private func registerCategories(center: UNUserNotificationCenter) {
+        let quit = UNNotificationAction(identifier: Self.quitAction, title: L("Close app"), options: [])
+        let ignore = UNNotificationAction(identifier: Self.ignoreAction, title: L("Ignore"), options: [])
         let category = UNNotificationCategory(
             identifier: Self.categoryIdentifier,
             actions: [quit, ignore],
@@ -52,7 +62,6 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
             options: []
         )
         center.setNotificationCategories([category])
-        refreshStatus()
     }
 
     func refreshStatus() {
@@ -116,9 +125,9 @@ final class NotificationService: NSObject, ObservableObject, UNUserNotificationC
         guard authorizationStatus == .authorized || authorizationStatus == .provisional else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = "\(appName) sigue abierta sin usarse"
+        content.title = L("%@ is still open and unused", appName)
         let idleText = MemoryFormat.duration(seconds: idleSeconds)
-        content.body = "Lleva \(idleText) inactiva y usa \(MemoryFormat.bytes(footprint)). Ciérrala para recuperar memoria."
+        content.body = L("It has been idle for %@ and uses %@. Close it to recover memory.", idleText, MemoryFormat.bytes(footprint))
         content.categoryIdentifier = Self.categoryIdentifier
         content.userInfo = ["key": key]
         content.sound = nil

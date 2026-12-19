@@ -41,12 +41,12 @@ public enum MemoryAdvisor {
         if severity == .critical {
             let detail: String
             if largeSwap {
-                detail = "El swap ya usa \(MemoryFormat.bytes(snapshot.swapUsed)). Cerrá las apps que no necesites para evitar que todo vaya más lento."
+                detail = L("Swap is already using %@. Close the apps you don't need so everything doesn't slow down.", MemoryFormat.bytes(snapshot.swapUsed))
             } else {
-                detail = "Queda muy poca memoria disponible. Cerrá las apps que no estés usando; macOS ya está comprimiendo datos para mantener el ritmo."
+                detail = L("Very little memory is available. Close apps you aren't using; macOS is already compressing data to keep up.")
             }
             return MemoryInsight(
-                title: "Es momento de liberar espacio",
+                title: L("Time to free up space"),
                 message: detail,
                 systemImage: "exclamationmark.triangle.fill",
                 tone: .critical
@@ -56,14 +56,14 @@ public enum MemoryAdvisor {
         if severity == .warning {
             let detail: String
             if let topApp, topApp.idleSeconds != nil, !topApp.isActive {
-                detail = "\(topApp.name) está inactiva y usa \(MemoryFormat.bytes(topApp.footprint)). Cerrarla es la forma más rápida de recuperar margen."
+                detail = L("%@ is idle and uses %@. Closing it is the fastest way to regain headroom.", topApp.name, MemoryFormat.bytes(topApp.footprint))
             } else if largeSwap {
-                detail = "El swap usa \(MemoryFormat.bytes(snapshot.swapUsed)). Si notas lentitud, cerrá las apps en segundo plano que no necesites."
+                detail = L("Swap is using %@. If you notice slowdowns, close background apps you don't need.", MemoryFormat.bytes(snapshot.swapUsed))
             } else {
-                detail = "La memoria disponible está baja (\(MemoryFormat.bytes(snapshot.available))). Revisá las apps con más consumo antes de que haga falta swap."
+                detail = L("Available memory is low (%@). Review the apps using the most memory before swap is needed.", MemoryFormat.bytes(snapshot.available))
             }
             return MemoryInsight(
-                title: "La memoria está justa",
+                title: L("Memory is tight"),
                 message: detail,
                 systemImage: "gauge.medium",
                 tone: .warning
@@ -72,8 +72,8 @@ public enum MemoryAdvisor {
 
         if largeSwap {
             return MemoryInsight(
-                title: "El swap está trabajando",
-                message: "Hay \(MemoryFormat.bytes(snapshot.swapUsed)) en swap. macOS lo usa como red de seguridad; si todo va bien, no hace falta hacer nada.",
+                title: L("Swap is working"),
+                message: L("There is %@ in swap. macOS uses it as a safety net; if everything runs fine, no action is needed.", MemoryFormat.bytes(snapshot.swapUsed)),
                 systemImage: "internaldrive",
                 tone: .neutral
             )
@@ -81,8 +81,8 @@ public enum MemoryAdvisor {
 
         if largeCompression && snapshot.availableFraction < 0.30 {
             return MemoryInsight(
-                title: "Mucha memoria comprimida",
-                message: "Hay \(MemoryFormat.bytes(snapshot.compressed)) comprimidos. Cerrar una app inactiva puede ayudar a que el sistema trabaje menos.",
+                title: L("Lots of compressed memory"),
+                message: L("There is %@ compressed. Closing an idle app can help the system work less.", MemoryFormat.bytes(snapshot.compressed)),
                 systemImage: "rectangle.compress.vertical",
                 tone: .neutral
             )
@@ -90,16 +90,16 @@ public enum MemoryAdvisor {
 
         if let topApp, total > 0, Double(topApp.footprint) / total >= 0.25, !topApp.isActive {
             return MemoryInsight(
-                title: "\(topApp.name) acapara la atención",
-                message: "Usa \(MemoryFormat.bytes(topApp.footprint)), aproximadamente el \(Int((Double(topApp.footprint) / total * 100).rounded())) % de tu RAM, y está inactiva.",
+                title: L("%@ is hogging the spotlight", topApp.name),
+                message: L("It uses %@, about %ld %% of your RAM, and it is idle.", MemoryFormat.bytes(topApp.footprint), Int((Double(topApp.footprint) / total * 100).rounded())),
                 systemImage: "app.dashed",
                 tone: .neutral
             )
         }
 
         return MemoryInsight(
-            title: "Todo en orden",
-            message: "macOS está administrando bien la memoria. La caché acelera tus apps; no hace falta forzarla.",
+            title: L("All clear"),
+            message: L("macOS is managing memory well. Cache speeds up your apps; there is no need to force it."),
             systemImage: "checkmark.seal.fill",
             tone: .positive
         )

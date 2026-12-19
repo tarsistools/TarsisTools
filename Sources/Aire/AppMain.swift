@@ -49,6 +49,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.statusController.closePopover()
             self.showPaywall(reason)
         }
+        model.onLanguageChange = { [weak self] in
+            self?.languageDidChange()
+        }
 
         HotKeyManager.shared.configure { [weak self] in
             Task { @MainActor [weak self] in
@@ -58,6 +61,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         HotKeyManager.shared.setEnabled(prefs.hotkeyEnabled)
 
         model.start()
+    }
+
+    private func languageDidChange() {
+        setupMainMenu()
+        settingsController?.refreshLocalizedTitle()
+        dashboardController?.refreshLocalizedTitle()
+        paywallController?.refreshLocalizedTitle()
+        NotificationService.shared.refreshCategories()
+        statusController?.updateStatusItem()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -136,12 +148,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         mainMenu.addItem(appItem)
         let appMenu = NSMenu()
         appMenu.addItem(
-            withTitle: "Acerca de Aire de TarsisTools",
+            withTitle: L("About Aire"),
             action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
             keyEquivalent: ""
         )
         let licenseItem = NSMenuItem(
-            title: "Licencia de la Edición Piloto…",
+            title: L("Pilot Edition License…"),
             action: #selector(menuOpenLicense),
             keyEquivalent: ""
         )
@@ -149,13 +161,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appMenu.addItem(licenseItem)
         appMenu.addItem(.separator())
         appMenu.addItem(
-            withTitle: "Ocultar Aire de TarsisTools",
+            withTitle: L("Hide Aire"),
             action: #selector(NSApplication.hide(_:)),
             keyEquivalent: "h"
         )
         appMenu.addItem(.separator())
         appMenu.addItem(
-            withTitle: "Salir de Aire de TarsisTools",
+            withTitle: L("Quit Aire"),
             action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q"
         )
@@ -163,27 +175,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let editItem = NSMenuItem()
         mainMenu.addItem(editItem)
-        let editMenu = NSMenu(title: "Edición")
-        editMenu.addItem(withTitle: "Deshacer", action: Selector(("undo:")), keyEquivalent: "z")
-        let redo = editMenu.addItem(withTitle: "Rehacer", action: Selector(("redo:")), keyEquivalent: "z")
+        let editMenu = NSMenu(title: L("Edit"))
+        editMenu.addItem(withTitle: L("Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = editMenu.addItem(withTitle: L("Redo"), action: Selector(("redo:")), keyEquivalent: "z")
         redo.keyEquivalentModifierMask = [.command, .shift]
         editMenu.addItem(.separator())
-        editMenu.addItem(withTitle: "Cortar", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        editMenu.addItem(withTitle: "Copiar", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        editMenu.addItem(withTitle: "Pegar", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        editMenu.addItem(withTitle: "Seleccionar todo", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenu.addItem(withTitle: L("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: L("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: L("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = editMenu
 
         let windowItem = NSMenuItem()
         mainMenu.addItem(windowItem)
-        let windowMenu = NSMenu(title: "Ventana")
+        let windowMenu = NSMenu(title: L("Window"))
         windowMenu.addItem(
-            withTitle: "Cerrar",
+            withTitle: L("Close"),
             action: #selector(NSWindow.performClose(_:)),
             keyEquivalent: "w"
         )
         windowMenu.addItem(
-            withTitle: "Minimizar",
+            withTitle: L("Minimize"),
             action: #selector(NSWindow.performMiniaturize(_:)),
             keyEquivalent: "m"
         )

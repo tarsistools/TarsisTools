@@ -53,12 +53,12 @@ struct PaywallView: View {
                 Text("TarsisTools")
                     .font(.aireLabel(12, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-                Text("Aeronáutica de memoria")
+                Text(L("Aeronautics of memory"))
                     .font(.aireBody(9.5, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
             }
             Spacer()
-            Text("BOLETO N.º 001 · CLASE PILOTO")
+            Text(L("TICKET NO. 001 · PILOT CLASS"))
                 .font(.aireLabel(8.5, weight: .bold))
                 .tracking(1.3)
                 .foregroundStyle(Theme.brass)
@@ -72,21 +72,21 @@ struct PaywallView: View {
             }
             .buttonStyle(.plain)
             .keyboardShortcut(.cancelAction)
-            .help("Cerrar (Esc)")
+            .help(L("Close (Esc)"))
         }
     }
 
     private var posterHeader: some View {
         VStack(spacing: 5) {
-            AireOverline(text: "TarsisTools presenta · Edición Piloto", tint: Theme.brass, size: 9)
+            AireOverline(text: L("TarsisTools presents · Pilot Edition"), tint: Theme.brass, size: 9)
             BrandMark(size: 50)
                 .padding(.top, 2)
-            Text("Aire de TarsisTools")
+            Text("Aire")
                 .font(.aireDisplay(25, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-            Text("EDICIÓN PILOTO · PAGO ÚNICO")
+            Text(L("PILOT EDITION · ONE-TIME PAYMENT"))
                 .font(.aireEngraved(10, weight: .regular))
                 .tracking(1.8)
                 .foregroundStyle(Theme.oxblood)
@@ -115,7 +115,7 @@ struct PaywallView: View {
                     .font(.aireDisplay(38, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
-                Text("PAGO ÚNICO")
+                Text(L("ONE-TIME PAYMENT"))
                     .font(.aireLabel(8.5, weight: .bold))
                     .tracking(1.5)
                     .foregroundStyle(Theme.brass)
@@ -128,18 +128,18 @@ struct PaywallView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    ProTag(text: "EDICIÓN PILOTO")
-                    Text("PARA SIEMPRE")
+                    ProTag(text: L("PILOT EDITION"))
+                    Text(L("YOURS FOREVER"))
                         .font(.aireLabel(8.5, weight: .bold))
                         .tracking(1.2)
                         .foregroundStyle(Theme.brass)
                 }
-                Text("Sin suscripciones ni cuentas. Hasta \(AppConfig.activationLimit) Macs con una clave perpetua validada por Polar.")
+                Text(L("No subscriptions or accounts. Up to %ld Macs with one perpetual key validated by Polar.", AppConfig.activationLimit))
                     .font(.aireBody(11.5, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineSpacing(1.6)
-                Text("Precio en euros, impuestos incluidos según tu país · Polar, Merchant of Record")
+                Text(L("Price in euros, taxes included according to your country · Polar, Merchant of Record"))
                     .font(.aireBody(9.8))
                     .foregroundStyle(Theme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -171,12 +171,12 @@ struct PaywallView: View {
             GridItem(.flexible(), spacing: 10, alignment: .top)
         ]
         let items: [(String, String, String)] = [
-            ("sparkles", "Vuelo libre", "Liberaciones ilimitadas y limpieza profunda guiada."),
-            ("bolt.fill", "Copiloto automático", "Limpieza por umbral y avisos de apps inactivas."),
-            ("chart.line.uptrend.xyaxis", "Bitácora de vuelo", "Gráfica de tendencia y estadísticas ampliadas."),
-            ("paintpalette.fill", "Cabina a tu gusto", "4 pigmentos, Pergamino/Nocturno y modo compacto."),
-            ("desktopcomputer", "Dos Macs", "Una clave AIRE-… para hasta 2 equipos."),
-            ("creditcard.fill", "Pago único", "19 € una vez. Recibo y clave emitidos por Polar.")
+            ("sparkles", L("Free flight"), L("Unlimited releases and guided deep cleanup.")),
+            ("bolt.fill", L("Automatic copilot"), L("Threshold cleanup and idle app alerts.")),
+            ("chart.line.uptrend.xyaxis", L("Flight log"), L("Trend chart and expanded statistics.")),
+            ("paintpalette.fill", L("Cockpit to your taste"), L("4 pigments, Parchment/Night and compact mode.")),
+            ("desktopcomputer", L("Two Macs"), L("One AIRE-… key for up to 2 computers.")),
+            ("creditcard.fill", L("One-time payment"), L("€19 once. Receipt and key issued by Polar."))
         ]
         return LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
             ForEach(items, id: \.1) { item in
@@ -215,7 +215,7 @@ struct PaywallView: View {
         VStack(spacing: 7) {
             HStack(spacing: 9) {
                 AirePrimaryButton(
-                    title: "Comprar licencia · \(FreeTierPolicy.priceLabel)",
+                    title: L("Buy license · %@", FreeTierPolicy.priceLabel),
                     systemImage: "ticket.fill",
                     height: 42,
                     fontSize: 12.5,
@@ -227,7 +227,7 @@ struct PaywallView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "key.fill")
                             .font(.system(size: 11, weight: .bold))
-                        Text("Ya tengo una clave")
+                        Text(L("I already have a key"))
                             .font(.aireLabel(11, weight: .bold))
                             .textCase(.uppercase)
                             .tracking(0.6)
@@ -242,7 +242,7 @@ struct PaywallView: View {
                 .fixedSize()
             }
 
-            Button("Seguir con el plan gratuito") { onClose() }
+            Button(L("Continue with the free plan")) { onClose() }
                 .buttonStyle(.plain)
                 .font(.aireBody(11, weight: .semibold))
                 .foregroundStyle(Theme.textSecondary)
@@ -252,13 +252,13 @@ struct PaywallView: View {
 
     private var legalFootnote: some View {
         VStack(spacing: 2) {
-            Text("La compra se completa en la web de TarsisTools con el checkout seguro de Polar. Recibirás la clave AIRE-… por correo y podrás descargar la app desde la confirmación o el Customer Portal.")
+            Text(L("The purchase is completed on the TarsisTools website with Polar's secure checkout. You'll receive your AIRE-… key by email and can download the app from the confirmation or the Customer Portal."))
                 .font(.aireBody(9.8, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .multilineTextAlignment(.center)
                 .lineSpacing(1.4)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("¿Dudas? Escríbenos a \(AppConfig.supportEmail). Reembolso voluntario de 14 días.")
+            Text(L("Questions? Email us at %@. Voluntary 14-day refund.", AppConfig.supportEmail))
                 .font(.aireBody(9.8, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .multilineTextAlignment(.center)
@@ -271,13 +271,13 @@ struct PaywallView: View {
             Theme.background.opacity(0.94).ignoresSafeArea()
             VStack(spacing: 10) {
                 BrandMark(size: 64)
-                Text("¡Buen viento!")
+                Text(L("Clear skies!"))
                     .font(.aireDisplay(28, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-                Text("La Edición Piloto ya está activa en este Mac.")
+                Text(L("The Pilot Edition is now active on this Mac."))
                     .font(.aireEditorial(15))
                     .foregroundStyle(Theme.textSecondary)
-                Text("El copiloto y la bitácora de vuelo están listos.")
+                Text(L("The copilot and flight log are ready."))
                     .font(.aireBody(12, weight: .medium))
                     .foregroundStyle(Theme.brass)
             }

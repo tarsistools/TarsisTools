@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import AireCore
 
-// Herramienta de desarrollo: renderiza las vistas de Aire de TarsisTools a PNG sin depender
+// Herramienta de desarrollo: renderiza las vistas de Aire a PNG sin depender
 // de una captura de pantalla del sistema. Se compila con -D AIRE_SNAPSHOTS.
 //
 // Uso: SnapshotTool <directorio-de-salida>
@@ -31,6 +31,10 @@ struct SnapshotTool {
         guard let defaults = UserDefaults(suiteName: suite) else { exit(1) }
         defaults.removePersistentDomain(forName: suite)
         let prefs = Preferences(defaults: defaults)
+        let languageCode = ProcessInfo.processInfo.environment["AIRE_SNAPSHOT_LANG"] ?? "en"
+        let snapshotLanguage = AppLanguage(rawValue: languageCode) ?? .en
+        prefs.language = snapshotLanguage == .system ? .en : snapshotLanguage
+        L10n.language = prefs.language
 
         // MARK: Popover · plan gratuito (día pergamino)
 
@@ -80,7 +84,7 @@ struct SnapshotTool {
         capture(PopoverView(), width: 396, name: "07-popover-report", outDir: outDir, appearance: .aqua, fixedHeight: nil, model: model, prefs: prefs)
 
         model = makeProModel(prefs: prefs, accent: .laton, appearance: .light)
-        model.snapshotSetState(active: ActiveCleanup(kind: .quick, progress: 0.64, message: "Solicitando al kernel…", startedAt: Date()))
+        model.snapshotSetState(active: ActiveCleanup(kind: .quick, progress: 0.64, message: L("Requesting from kernel…"), startedAt: Date()))
         capture(PopoverView(), width: 396, name: "08-popover-progress", outDir: outDir, appearance: .aqua, fixedHeight: nil, model: model, prefs: prefs)
 
         // MARK: Torre de control

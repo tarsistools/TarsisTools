@@ -2,6 +2,9 @@ import Foundation
 import Darwin
 import AireCore
 
+// Las pruebas de formato y textos comprueban las traducciones en español.
+L10n.language = .es
+
 // Runner de pruebas sin dependencias. Se compila y ejecuta con ./test.sh.
 
 private var passed = 0
@@ -394,7 +397,8 @@ group("Freemium, cuota diaria y configuración de licencia") {
     checkEqual(nextDayCounter.count, 1, "el contador del nuevo día empieza en uno")
 
     checkEqual(AppConfig.company, "TarsisTools", "atribución a TarsisTools")
-    checkEqual(AppConfig.brand, "Aire de TarsisTools", "marca comercial")
+    checkEqual(AppConfig.brand, "Aire", "marca comercial")
+    checkEqual(AppConfig.version, "1.1", "versión 1.1")
     checkEqual(AppConfig.polarOrganizationID, "ff1d1fc9-6f83-47bb-a8c6-1d4959c392ae", "organización Polar de TarsisTools")
     checkEqual(AppConfig.polarProductID.count, 36, "el producto Polar de Aire tiene un ID válido")
     checkEqual(AppConfig.polarLicenseBenefitID.count, 36, "el beneficio de licencias tiene un ID válido")
@@ -406,6 +410,44 @@ group("Freemium, cuota diaria y configuración de licencia") {
     checkEqual(LicenseManager.offlineGraceDaysRemaining(since: day1, now: day1), 14, "gracia offline: 14 días el día de la validación")
     checkEqual(LicenseManager.offlineGraceDaysRemaining(since: day1, now: day1.addingTimeInterval(2 * 86_400 + 60)), 12, "gracia offline: 12 días tras dos días")
     checkEqual(LicenseManager.offlineGraceDaysRemaining(since: day1, now: day1.addingTimeInterval(15 * 86_400)), 0, "gracia offline: caduca a los 14 días")
+}
+
+
+// MARK: - Localización (inglés principal + 6 idiomas)
+
+group("Localización: inglés, español, italiano, ruso, francés, alemán y chino") {
+    let languages: [AppLanguage] = [.en, .es, .it, .ru, .fr, .de, .zh]
+    let expectedBrand: [AppLanguage: String] = [
+        .en: "Free memory", .es: "Liberar memoria", .it: "Libera memoria",
+        .ru: "Освободить память", .fr: "Libérer la mémoire",
+        .de: "Speicher freigeben", .zh: "释放内存"
+    ]
+    for language in languages {
+        L10n.language = language
+        checkEqual(L("Free memory"), expectedBrand[language], "traducción de Free memory en \(language.rawValue)")
+        checkEqual(L("€19"), language == .en || language == .zh ? "€19" : "19 €", "precio localizado en \(language.rawValue)")
+        check(LocalizationCatalogProbe.translationCount(for: language) > 0, "catálogo presente para \(language.rawValue)")
+    }
+
+    L10n.language = .en
+    checkEqual(MemoryFormat.bytes(UInt64(7.6 * Double(GiB))), "7.6 GB", "decimal con punto en inglés")
+    checkEqual(MemoryFormat.inactivity(720), "Inactive for 12 min", "inactividad en inglés")
+    checkEqual(L("%@ of %@ · %ld %% free", "7.6 GB", "16 GB", 52), "7.6 GB of 16 GB · 52 % free", "formato posicional en inglés")
+    L10n.language = .zh
+    checkEqual(L("%ld percent", 68), "68%", "porcentaje en chino")
+    checkEqual(L("Free memory"), "释放内存", "botón principal en chino")
+    L10n.language = .ru
+    checkEqual(MemoryFormat.duration(seconds: 3720), "1 ч 2 мин", "duración en ruso")
+    L10n.language = .fr
+    checkEqual(L("Night"), "Nuit", "tema nocturno en francés")
+    L10n.language = .de
+    checkEqual(L("Settings…"), "Einstellungen…", "ajustes en alemán")
+    L10n.language = .it
+    checkEqual(L("Flight log"), "Diario di volo", "bitácora en italiano")
+    L10n.language = .es
+    checkEqual(L("Flight log"), "Bitácora de vuelo", "bitácora en español")
+    checkEqual(L("Free memory"), "Liberar memoria", "botón principal en español")
+    checkEqual(AppLanguage.systemPreferred.rawValue.isEmpty, false, "el idioma del sistema se resuelve a un idioma soportado")
 }
 
 // MARK: - Resultado

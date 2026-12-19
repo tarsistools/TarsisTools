@@ -33,7 +33,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
             button.action = #selector(handleStatusItemClick(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             button.imagePosition = .imageLeading
-            button.setAccessibilityLabel("Aire de TarsisTools")
+            button.setAccessibilityLabel(AppConfig.brand)
         }
 
         popover.contentViewController = hosting
@@ -65,7 +65,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         )
 
         let configuration = NSImage.SymbolConfiguration(pointSize: 13.5, weight: .semibold)
-        let image = NSImage(systemSymbolName: "wind", accessibilityDescription: "Aire de TarsisTools")?
+        let image = NSImage(systemSymbolName: "wind", accessibilityDescription: AppConfig.brand)?
             .withSymbolConfiguration(configuration)
         image?.isTemplate = true
         button.image = presentation.showIcon ? image : nil
@@ -96,11 +96,11 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
 
         let snapshot = model.snapshot
         if snapshot.timestamp == .distantPast {
-            button.toolTip = "Aire de TarsisTools · leyendo memoria…"
-            button.setAccessibilityLabel("Aire de TarsisTools")
+            button.toolTip = L("%@ · reading memory…", AppConfig.brand)
+            button.setAccessibilityLabel(AppConfig.brand)
         } else {
-            button.toolTip = "Aire de TarsisTools · \(MemoryFormat.percent(snapshot.usedFraction)) usado · \(MemoryFormat.bytes(snapshot.available)) disponibles · \(model.severity.title)"
-            button.setAccessibilityLabel("Aire de TarsisTools, \(MemoryFormat.percent(snapshot.usedFraction)) de memoria usada, \(model.severity.title)")
+            button.toolTip = L("%@ · %@ used · %@ available · %@", AppConfig.brand, MemoryFormat.percent(snapshot.usedFraction), MemoryFormat.bytes(snapshot.available), model.severity.title)
+            button.setAccessibilityLabel(L("%@, %@ of memory used, %@", AppConfig.brand, MemoryFormat.percent(snapshot.usedFraction), model.severity.title))
         }
     }
 
@@ -159,7 +159,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         menu.autoenablesItems = false
 
         let info = NSMenuItem(
-            title: "Aire de TarsisTools · \(MemoryFormat.percent(model.snapshot.usedFraction)) usado",
+            title: L("%@ · %@ used", AppConfig.brand, MemoryFormat.percent(model.snapshot.usedFraction)),
             action: nil,
             keyEquivalent: ""
         )
@@ -167,7 +167,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         menu.addItem(info)
 
         let detail = NSMenuItem(
-            title: "Disponible: \(MemoryFormat.bytes(model.snapshot.available)) de \(MemoryFormat.bytes(model.snapshot.total))",
+            title: L("Available: %@ of %@", MemoryFormat.bytes(model.snapshot.available), MemoryFormat.bytes(model.snapshot.total)),
             action: nil,
             keyEquivalent: ""
         )
@@ -175,12 +175,12 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         menu.addItem(detail)
         menu.addItem(.separator())
 
-        let openPanel = NSMenuItem(title: "Abrir panel de memoria", action: #selector(menuOpenDashboard), keyEquivalent: "")
+        let openPanel = NSMenuItem(title: L("Open memory panel"), action: #selector(menuOpenDashboard), keyEquivalent: "")
         openPanel.target = self
         menu.addItem(openPanel)
 
         let quick = NSMenuItem(
-            title: model.isBusy ? "Liberando memoria…" : "Liberar memoria",
+            title: model.isBusy ? L("Freeing memory…") : L("Free memory"),
             action: #selector(menuQuickRefresh),
             keyEquivalent: ""
         )
@@ -188,20 +188,20 @@ final class StatusBarController: NSObject, NSPopoverDelegate {
         quick.isEnabled = !model.isBusy
         menu.addItem(quick)
 
-        let deep = NSMenuItem(title: "Limpieza profunda…", action: #selector(menuDeepRefresh), keyEquivalent: "")
+        let deep = NSMenuItem(title: L("Deep cleanup…"), action: #selector(menuDeepRefresh), keyEquivalent: "")
         deep.target = self
         deep.isEnabled = !model.isBusy
         menu.addItem(deep)
 
         menu.addItem(.separator())
 
-        let settings = NSMenuItem(title: "Ajustes…", action: #selector(menuOpenSettings), keyEquivalent: ",")
+        let settings = NSMenuItem(title: L("Settings…"), action: #selector(menuOpenSettings), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
 
         menu.addItem(.separator())
 
-        let quit = NSMenuItem(title: "Salir de Aire de TarsisTools", action: #selector(menuQuit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: L("Quit Aire"), action: #selector(menuQuit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
 

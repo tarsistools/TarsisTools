@@ -1,11 +1,11 @@
-# Política de reembolsos — Aire de TarsisTools
+# Política de reembolsos — Aire
 
-**Versión:** 1.0 · **Fecha:** 19 de diciembre de 2026
+**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
 **Responsable del producto:** TarsisTools (`tarsistools@gmail.com`) · **Procesador de pagos y Merchant of Record:** Polar Software, Inc.
 
 ## 1. Garantía voluntaria de 14 días
 
-Queremos que compres con tranquilidad. Si **Aire de TarsisTools — Edición Piloto** no satisface tus expectativas, puedes solicitar un **reembolso completo dentro de los 14 días naturales siguientes a la fecha de compra**, sin necesidad de explicar el motivo.
+Queremos que compres con tranquilidad. Si **Aire — Edición Piloto** no satisface tus expectativas, puedes solicitar un **reembolso completo dentro de los 14 días naturales siguientes a la fecha de compra**, sin necesidad de explicar el motivo.
 
 - **Cómo solicitarlo:** escribe a **tarsistools@gmail.com** desde el correo usado en la compra, indicando el número de pedido o el correo de Polar. También puedes solicitarlo a través del Customer Portal o del correo de confirmación de Polar.
 - **Plazo de respuesta:** confirmaremos la solicitud en un máximo de 2 días laborables y la trasladaremos a Polar, que procesa el reembolso por el mismo medio de pago utilizado.

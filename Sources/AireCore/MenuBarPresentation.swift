@@ -9,18 +9,18 @@ public enum MenuBarDisplayMode: String, Codable, Sendable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .percentage: return "Porcentaje usado"
-        case .used: return "Memoria usada"
-        case .available: return "Memoria disponible"
-        case .iconOnly: return "Solo icono"
+        case .percentage: return L("Percentage used")
+        case .used: return L("Memory used")
+        case .available: return L("Memory available")
+        case .iconOnly: return L("Icon only")
         }
     }
 
     public var example: String {
         switch self {
-        case .percentage: return "68 %"
-        case .used: return "16,3 GB"
-        case .available: return "7,6 GB"
+        case .percentage: return MemoryFormat.percent(0.68)
+        case .used: return String(format: "%.1f GB", locale: L10n.locale, 16.3)
+        case .available: return String(format: "%.1f GB", locale: L10n.locale, 7.6)
         case .iconOnly: return "—"
         }
     }

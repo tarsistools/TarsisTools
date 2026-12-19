@@ -4,10 +4,10 @@ import Security
 // MARK: - Identidad comercial y configuración de TarsisTools
 
 public enum AppConfig {
-    public static let brand = "Aire de TarsisTools"
+    public static let brand = "Aire"
     public static let company = "TarsisTools"
-    public static let edition = "Edición Piloto"
-    public static let version = "1.0"
+    public static let edition = "Pilot Edition"
+    public static let version = "1.1"
     public static let supportEmail = "tarsistools@gmail.com"
     public static let website = "https://tarsis-tools-web.tarsistools.workers.dev/aire/"
     /// Página de compra: la web abre el checkout de Polar cuando la organización esté aprobada.
@@ -30,7 +30,8 @@ public enum FreeTierPolicy {
     /// Liberaciones rápidas de caché incluidas gratis cada día natural.
     public static let dailyQuickCleanLimit = 3
     public static let priceEUR = 19
-    public static let priceLabel = "19 €"
+    /// Etiqueta de precio localizada (19 € en español, €19 en inglés).
+    public static var priceLabel: String { L("€19") }
 
     public static func remainingQuickCleans(used: Int, isPro: Bool) -> Int {
         guard !isPro else { return Int.max }
@@ -116,27 +117,27 @@ public enum LicenseError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .emptyKey:
-            return "Escribe o pega tu clave de licencia."
+            return L("Enter or paste your license key.")
         case .notFound:
-            return "No encontramos esa clave de licencia. Comprueba que la has copiado completa."
+            return L("We couldn't find that license key. Check that you copied it completely.")
         case .activationLimitReached:
-            return "Esta clave ya está activada en el máximo de 2 Macs. Desactívala en otro Mac o escribe a tarsistools@gmail.com."
+            return L("This key is already activated on the maximum of 2 Macs. Deactivate it on another Mac or email tarsistools@gmail.com.")
         case .invalidKey:
-            return "La clave de licencia no es válida. Comprueba que la has copiado completa."
+            return L("The license key is not valid. Check that you copied it completely.")
         case .licenseNotActive:
-            return "La licencia no está activa: puede haber sido revocada, deshabilitada o caducada."
+            return L("The license is not active: it may have been revoked, disabled or expired.")
         case .revoked:
-            return "Tu licencia ya no es válida o la activación de este Mac fue desactivada. Vuelve a activarla o compra una nueva."
+            return L("Your license is no longer valid or this Mac's activation was deactivated. Activate it again or buy a new one.")
         case .network:
-            return "No se pudo conectar con Polar para comprobar la licencia. Revisa tu conexión a Internet e inténtalo de nuevo."
+            return L("Could not connect to Polar to check the license. Check your Internet connection and try again.")
         case .server(let code):
-            return "Polar respondió con un error (\(code)). Inténtalo de nuevo más tarde o escribe a tarsistools@gmail.com."
+            return L("Polar responded with an error (%ld). Try again later or email tarsistools@gmail.com.", code)
         case .invalidResponse:
-            return "Polar devolvió una respuesta inesperada. Inténtalo de nuevo más tarde."
+            return L("Polar returned an unexpected response. Try again later.")
         case .keychain:
-            return "No se pudo guardar la licencia en el Llavero de macOS."
+            return L("Could not save the license to the macOS Keychain.")
         case .notActivated:
-            return "No hay ninguna licencia activada en este Mac."
+            return L("There is no activated license on this Mac.")
         }
     }
 }
@@ -262,7 +263,7 @@ public enum LicenseManager {
     private static let statusDefaults = "aire.polar.licenseStatus"
     private static let lastValidatedDefaults = "aire.polar.lastValidatedAt"
 
-    public static let activationLabel = "Aire de TarsisTools on macOS"
+    public static let activationLabel = "Aire on macOS"
 
     // MARK: Estado persistido
 

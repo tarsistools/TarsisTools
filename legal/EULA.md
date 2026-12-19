@@ -1,11 +1,11 @@
-# Contrato de licencia de usuario final (EULA) — Aire de TarsisTools
+# Contrato de licencia de usuario final (EULA) — Aire
 
-**Versión:** 1.0 · **Fecha:** 19 de diciembre de 2026
-**Licenciante:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire de TarsisTools para macOS
+**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
+**Licenciante:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire para macOS
 
 ## 1. Objeto y aceptación
 
-Este contrato regula el uso de la aplicación **Aire de TarsisTools** («la App»), distribuida por TarsisTools («nosotros», «el Licenciante»). Al descargar, instalar, activar o usar la App aceptas este contrato. Si no estás de acuerdo, no instales ni uses la App.
+Este contrato regula el uso de la aplicación **Aire** («la App»), distribuida por TarsisTools («nosotros», «el Licenciante»). Al descargar, instalar, activar o usar la App aceptas este contrato. Si no estás de acuerdo, no instales ni uses la App.
 
 ## 2. Plan gratuito y Edición Piloto
 
@@ -37,7 +37,7 @@ La publicación del código fuente en GitHub no concede ninguna licencia de redi
 
 ## 5. Titularidad y marcas
 
-La App, su código, su diseño de aviación de los años veinte, sus iconos, textos y documentación son propiedad de **TarsisTools** y están protegidos por las leyes de propiedad intelectual e industrial. «Aire de TarsisTools», «TarsisTools» y sus emblemas son signos distintivos de TarsisTools. Este contrato no te transfiere ningún derecho de propiedad sobre ellos.
+La App, su código, su diseño de aviación de los años veinte, sus iconos, textos y documentación son propiedad de **TarsisTools** y están protegidos por las leyes de propiedad intelectual e industrial. «Aire», «TarsisTools» y sus emblemas son signos distintivos de TarsisTools. Este contrato no te transfiere ningún derecho de propiedad sobre ellos.
 
 La App utiliza componentes del sistema operativo macOS, SF Symbols y fuentes del sistema titularidad de Apple Inc. u otros titulares, conforme a sus propias licencias (ver [ThirdPartyNotices.md](ThirdPartyNotices.md)). Polar Software, Inc. actúa como Merchant of Record y no es parte de este contrato de licencia de software.
 
@@ -46,6 +46,7 @@ La App utiliza componentes del sistema operativo macOS, SF Symbols y fuentes del
 - **Liberación de cachés:** la App ejecuta la utilidad `purge` incluida en macOS previa autorización de administrador. La contraseña se introduce en el diálogo del sistema; la App no la recibe ni la almacena.
 - **Cierre de aplicaciones:** la App puede solicitar el cierre ordenado de otras apps y, solo con confirmación expresa, un cierre forzado. Las apps del sistema y las incluidas en la lista de ignoradas están protegidas.
 - **Datos locales:** las preferencias se guardan en `UserDefaults` y la clave de licencia y su identificador de activación en el Llavero de macOS.
+- **Idioma de la interfaz:** la App está disponible en inglés, español, italiano, ruso, francés, alemán y chino. El idioma de la interfaz no altera el contenido de este contrato, que se rige por su versión en español.
 
 ## 7. Garantías y limitación de responsabilidad
 

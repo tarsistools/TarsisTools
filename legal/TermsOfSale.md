@@ -1,11 +1,11 @@
-# Términos de venta — Aire de TarsisTools, Edición Piloto
+# Términos de venta — Aire, Edición Piloto
 
-**Versión:** 1.0 · **Fecha:** 19 de diciembre de 2026
+**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
 **Vendedor y Merchant of Record:** Polar Software, Inc. («Polar») · **Desarrollador y soporte:** TarsisTools (`tarsistools@gmail.com`)
 
 ## 1. Producto y precio
 
-**Aire de TarsisTools — Edición Piloto** es una licencia de software de pago único para macOS 13 o posterior (binario universal Intel y Apple Silicon).
+**Aire — Edición Piloto** es una licencia de software de pago único para macOS 13 o posterior (binario universal Intel y Apple Silicon).
 
 - **Precio de lanzamiento:** **19 €** (diecinueve euros), **pago único**, sin suscripciones, renovaciones automáticas ni cargos recurrentes.
 - **Impuestos:** los impuestos sobre ventas digitales aplicables según el país de residencia del comprador se calculan y recaudan a través de Polar como Merchant of Record. El importe final se muestra antes de confirmar el pago.

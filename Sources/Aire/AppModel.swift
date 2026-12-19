@@ -10,9 +10,9 @@ enum CleanupKind: Equatable {
 
     var reportTitle: String {
         switch self {
-        case .quick: return "Limpieza completada"
-        case .deep: return "Limpieza profunda completada"
-        case .automatic: return "Limpieza automática completada"
+        case .quick: return L("Cleanup complete")
+        case .deep: return L("Deep cleanup complete")
+        case .automatic: return L("Automatic cleanup complete")
         }
     }
 }
@@ -33,44 +33,44 @@ enum PaywallReason: Equatable {
 
     var headline: String {
         switch self {
-        case .pilotEdition: return "Hazte con los mandos de tu Mac"
-        case .quickLimitReached: return "Has agotado tus 3 liberaciones gratuitas de hoy"
-        case .deepCleanup: return "Limpieza profunda: el copiloto toma los mandos"
-        case .autoCleanup: return "Copiloto automático de memoria"
-        case .inactiveAlerts: return "Avisos de apps inactivas"
-        case .notifications: return "Notificaciones de cabina"
-        case .menuBarCustomization: return "Personaliza tu barra de menús"
-        case .appearanceCustomization: return "Elige los colores de tu cabina"
-        case .compactMode: return "Modo compacto de bolsillo"
-        case .historyChart: return "Bitácora de vuelo"
-        case .alertsSettings: return "Alertas inteligentes"
+        case .pilotEdition: return L("Take the controls of your Mac")
+        case .quickLimitReached: return L("You've used your 3 free memory releases today")
+        case .deepCleanup: return L("Deep cleanup: the copilot takes the controls")
+        case .autoCleanup: return L("Automatic memory copilot")
+        case .inactiveAlerts: return L("Idle app alerts")
+        case .notifications: return L("Cockpit notifications")
+        case .menuBarCustomization: return L("Customize your menu bar")
+        case .appearanceCustomization: return L("Choose your cockpit colors")
+        case .compactMode: return L("Pocket-sized compact mode")
+        case .historyChart: return L("Flight log")
+        case .alertsSettings: return L("Smart alerts")
         }
     }
 
     var message: String {
         switch self {
         case .pilotEdition:
-            return "Desbloquea la Edición Piloto con un pago único de 19 €: liberaciones ilimitadas, copiloto automático, avisos de apps inactivas, bitácora de vuelo y una cabina a tu gusto. Hasta 2 Macs con licencia perpetua."
+            return L("Unlock the Pilot Edition with a one-time €19 payment: unlimited releases, automatic copilot, idle app alerts, flight log and a cockpit to your taste. Up to 2 Macs with a perpetual license.")
         case .quickLimitReached:
-            return "El plan gratuito incluye 3 liberaciones rápidas al día. Con la Edición Piloto el hangar está siempre abierto: libera memoria sin límites y activa el copiloto automático."
+            return L("The free plan includes 3 quick releases per day. With the Pilot Edition the hangar is always open: free memory without limits and turn on the automatic copilot.")
         case .deepCleanup:
-            return "La Edición Piloto revisa las apps inactivas, te propone un plan de vuelo con lo que se cerrará y solo las cierra si lo confirmas. Las apps del sistema y las ignoradas siempre quedan protegidas."
+            return L("The Pilot Edition reviews idle apps, proposes a flight plan with what will be closed and only closes them if you confirm. System and ignored apps always stay protected.")
         case .autoCleanup:
-            return "Define un umbral de memoria disponible y deja que Aire de TarsisTools vacíe las cachés cuando el indicador baje. Incluye tiempo de espera entre intentos y margen de seguridad al arrancar."
+            return L("Set an available-memory threshold and let Aire purge caches when the gauge drops. Includes a cooldown between attempts and a safety margin at launch.")
         case .inactiveAlerts:
-            return "Aire de TarsisTools vigila las apps que llevan demasiado tiempo en segundo plano, te avisa dentro del panel y te permite cerrarlas o ignorarlas con un clic."
+            return L("Aire watches apps that have been in the background for too long, alerts you inside the panel and lets you close or ignore them with one click.")
         case .notifications:
-            return "Recibe avisos en el Centro de notificaciones con acciones para cerrar la app inactiva o ignorarla, incluso cuando el panel está cerrado."
+            return L("Get notifications in Notification Center with actions to close or ignore the idle app, even when the panel is closed.")
         case .menuBarCustomization:
-            return "Elige qué muestra la barra de menús —porcentaje, memoria usada, disponible o solo el icono—, muestra u oculta el emblema y ajusta los umbrales de aviso y crítico."
+            return L("Choose what the menu bar shows —percentage, memory used, available or icon only—, show or hide the emblem and adjust the warning and critical thresholds.")
         case .appearanceCustomization:
-            return "Desbloquea los temas Pergamino y Nocturno, los cuatro pigmentos de cabina (Latón, Carmesí, Pátina y Cielo) y aplica el aspecto al instante en todas las ventanas."
+            return L("Unlock the Parchment and Night themes, the four cockpit pigments (Brass, Crimson, Patina and Sky) and apply the look instantly across all windows.")
         case .compactMode:
-            return "Reduce el panel a lo esencial: altímetro, memoria disponible, presión y el botón de liberar. Ideal para llevar el control de vuelo en pantallas pequeñas."
+            return L("Shrink the panel to the essentials: altimeter, available memory, pressure and the release button. Ideal for keeping flight control on small screens.")
         case .historyChart:
-            return "Consulta la gráfica de tendencia de las últimas lecturas, la variación de memoria y la composición completa del vuelo en el panel de memoria."
+            return L("See the trend chart of recent readings, memory variation and the full composition of the flight in the memory panel.")
         case .alertsSettings:
-            return "Configura el tiempo de inactividad, el consumo mínimo, las apps ignoradas y las notificaciones desde Ajustes › Alertas."
+            return L("Set idle time, minimum usage, ignored apps and notifications from Settings › Alerts.")
         }
     }
 }
@@ -101,9 +101,9 @@ struct CleanupReport: Equatable {
     var title: String {
         guard hasWarning else { return kind.reportTitle }
         switch kind {
-        case .quick: return "Limpieza completada con avisos"
-        case .deep: return "Limpieza profunda con avisos"
-        case .automatic: return "Limpieza automática con avisos"
+        case .quick: return L("Cleanup completed with notices")
+        case .deep: return L("Deep cleanup with notices")
+        case .automatic: return L("Automatic cleanup with notices")
         }
     }
 
@@ -113,33 +113,32 @@ struct CleanupReport: Equatable {
         switch purgeOutcome {
         case .purged:
             if cacheFreed >= 1_048_576 {
-                parts.append("Se liberaron \(MemoryFormat.bytes(cacheFreed)) de caché.")
+                parts.append(L("Released %@ of cache.", MemoryFormat.bytes(cacheFreed)))
             } else {
-                parts.append("La caché ya estaba optimizada; no había nada que liberar.")
+                parts.append(L("Cache was already optimized; there was nothing to release."))
             }
         case .cancelled:
-            parts.append("No se vació la caché del sistema porque se canceló la autorización.")
+            parts.append(L("System cache was not purged because authorization was cancelled."))
         case .unavailable(let message):
             parts.append(message)
         case .failed(let message):
-            parts.append("No se pudo vaciar la caché: \(message)")
+            parts.append(L("Could not purge the cache: %@", message))
         }
 
         if !closedApps.isEmpty {
             let count = closedApps.count
             let names = closedApps.prefix(2).joined(separator: ", ")
             let suffix = count > 2 ? "…" : ""
-            parts.append("\(count) \(count == 1 ? "app cerrada" : "apps cerradas") (\(names)\(suffix)).")
+            parts.append(L("Apps closed: %ld (%@%@).", count, names, suffix))
             if availableDelta >= 100 * 1_048_576 {
-                parts.append("Memoria disponible \(MemoryFormat.delta(availableDelta)).")
+                parts.append(L("Available memory %@.", MemoryFormat.delta(availableDelta)))
             }
         }
 
         if !failedApps.isEmpty {
             let names = failedApps.prefix(2).joined(separator: ", ")
             let suffix = failedApps.count > 2 ? "…" : ""
-            let verb = failedApps.count == 1 ? "No se pudo cerrar" : "No se pudieron cerrar"
-            parts.append("\(verb): \(names)\(suffix). Puede que estén pidiendo guardar cambios.")
+            parts.append(L("Could not close: %@%@. They may be asking to save changes.", names, suffix))
         }
 
         return parts.joined(separator: " ")
@@ -167,8 +166,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var apps: [MonitoredApp] = []
     @Published private(set) var severity: MemoryPressureLevel = .normal
     @Published private(set) var insight = MemoryInsight(
-        title: "Todo en orden",
-        message: "macOS está administrando bien la memoria. La caché acelera tus apps; no hace falta forzarla.",
+        title: L("All clear"),
+        message: L("macOS is managing memory well. Cache speeds up your apps; there is no need to force it."),
         systemImage: "checkmark.seal.fill",
         tone: .positive
     )
@@ -209,6 +208,7 @@ final class AppModel: ObservableObject {
     var onOpenDashboard: (@MainActor () -> Void)?
     var onRequestClosePopover: (@MainActor () -> Void)?
     var onRequestPaywall: (@MainActor (PaywallReason) -> Void)?
+    var onLanguageChange: (@MainActor () -> Void)?
 
     // MARK: Estado interno
 
@@ -228,9 +228,11 @@ final class AppModel: ObservableObject {
     private let freeCleanDayDefaultsKey = "aire.freeClean.dayKey"
     private let freeCleanCountDefaultsKey = "aire.freeClean.count"
     private var isEnforcingTierPreferences = false
+    private var appliedLanguage: AppLanguage = .system
 
     init(preferences: Preferences) {
         self.prefs = preferences
+        appliedLanguage = preferences.language
         prefs.onChange = { [weak self] in
             self?.preferencesDidChange()
         }
@@ -504,6 +506,10 @@ final class AppModel: ObservableObject {
 
     private func preferencesDidChange() {
         if isEnforcingTierPreferences { return }
+        if appliedLanguage != prefs.language {
+            appliedLanguage = prefs.language
+            onLanguageChange?()
+        }
         NSApp.appearance = prefs.appearance.nsAppearance
         HotKeyManager.shared.setEnabled(prefs.hotkeyEnabled)
         scheduleTimer()
@@ -567,7 +573,7 @@ final class AppModel: ObservableObject {
     @discardableResult
     func closeApp(_ app: MonitoredApp, force: Bool = false) async -> Bool {
         guard !app.isSystemApp else {
-            showToast(ToastMessage(kind: .info, text: "\(app.name) es una app del sistema y está protegida por Aire de TarsisTools."))
+            showToast(ToastMessage(kind: .info, text: L("%@ is a system app and is protected by Aire.", app.name)))
             return false
         }
         guard !closingAppIDs.contains(app.id) else { return false }
@@ -585,15 +591,15 @@ final class AppModel: ObservableObject {
             scanAppsNow()
             let delta = Int64(snapshot.available) - Int64(before.available)
             let tail = delta >= 64 * 1_048_576
-                ? "Memoria disponible \(MemoryFormat.delta(delta))."
-                : "Listo."
-            showToast(ToastMessage(kind: .success, text: "\(app.name) se cerró. \(tail)"))
+                ? L("Available memory %@.", MemoryFormat.delta(delta))
+                : L("Done.")
+            showToast(ToastMessage(kind: .success, text: L("%@ closed. %@", app.name, tail)))
             return true
         }
 
         showToast(ToastMessage(
             kind: .warning,
-            text: "\(app.name) sigue abierta. Puede estar pidiendo guardar cambios."
+            text: L("%@ is still open. It may be asking to save changes.", app.name)
         ))
         return false
     }
@@ -615,16 +621,16 @@ final class AppModel: ObservableObject {
 
     func confirmForceClose(_ app: MonitoredApp) {
         guard !app.isSystemApp else {
-            showToast(ToastMessage(kind: .info, text: "\(app.name) es una app del sistema y está protegida por Aire de TarsisTools."))
+            showToast(ToastMessage(kind: .info, text: L("%@ is a system app and is protected by Aire.", app.name)))
             return
         }
         onRequestClosePopover?()
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = "¿Forzar el cierre de \(app.name)?"
-        alert.informativeText = "Se perderán los cambios que no hayas guardado. Úsalo solo si la app no responde."
-        alert.addButton(withTitle: "Forzar cierre")
-        alert.addButton(withTitle: "Cancelar")
+        alert.messageText = L("Force quit %@?", app.name)
+        alert.informativeText = L("Unsaved changes will be lost. Use this only if the app is not responding.")
+        alert.addButton(withTitle: L("Force Quit"))
+        alert.addButton(withTitle: L("Cancel"))
         NSApp.activate(ignoringOtherApps: true)
         if alert.runModal() == .alertFirstButtonReturn {
             Task { [weak self] in
@@ -709,20 +715,18 @@ final class AppModel: ObservableObject {
 
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "Limpieza profunda"
+        alert.messageText = L("Deep cleanup")
         if candidates.isEmpty {
-            alert.informativeText = "No hay apps inactivas que superen 150 MB, así que no se cerrará ninguna. Se vaciarán las cachés del sistema para recuperar margen.\n\nmacOS te pedirá autorización de administrador."
+            alert.informativeText = L("No idle apps exceed 150 MB, so none will be closed. System caches will be purged to recover headroom.\n\nmacOS will ask for administrator authorization.")
         } else {
             let lines = candidates.prefix(6).map {
                 "• \($0.name) — \(MemoryFormat.bytes($0.footprint))"
             }.joined(separator: "\n")
-            let extra = candidates.count > 6 ? "\n… y \(candidates.count - 6) más" : ""
-            let noun = candidates.count == 1 ? "app inactiva" : "apps inactivas"
-            let verb = candidates.count == 1 ? "que usa" : "que usan"
-            alert.informativeText = "Se cerrarán \(candidates.count) \(noun) \(verb) \(MemoryFormat.bytes(total)) y después se vaciarán las cachés del sistema.\n\n\(lines)\(extra)\n\nLas apps podrían pedirte guardar cambios. macOS te pedirá autorización de administrador para vaciar las cachés."
+            let extra = candidates.count > 6 ? L("\n… and %ld more", candidates.count - 6) : ""
+            alert.informativeText = L("Closing %ld idle apps using %@ and then purging system caches.\n\n%@%@\n\nApps may ask you to save changes. macOS will ask for administrator authorization to purge the caches.", candidates.count, MemoryFormat.bytes(total), lines, extra)
         }
-        alert.addButton(withTitle: candidates.isEmpty ? "Continuar" : "Cerrar apps y limpiar")
-        alert.addButton(withTitle: "Cancelar")
+        alert.addButton(withTitle: candidates.isEmpty ? L("Continue") : L("Close apps and clean"))
+        alert.addButton(withTitle: L("Cancel"))
 
         NSApp.activate(ignoringOtherApps: true)
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -757,7 +761,7 @@ final class AppModel: ObservableObject {
         activeCleanup = ActiveCleanup(
             kind: kind,
             progress: 0.05,
-            message: appsToClose.isEmpty ? "Preparando limpieza…" : "Cerrando apps inactivas…",
+            message: appsToClose.isEmpty ? L("Preparing cleanup…") : L("Closing idle apps…"),
             startedAt: started
         )
 
@@ -775,12 +779,12 @@ final class AppModel: ObservableObject {
                 }
                 let fraction = Double(index + 1) / Double(appsToClose.count)
                 activeCleanup?.progress = max(activeCleanup?.progress ?? 0.08, 0.08 + 0.17 * fraction)
-                activeCleanup?.message = "Cerrando apps inactivas…"
+                activeCleanup?.message = L("Closing idle apps…")
             }
             if let active = activeCleanup, active.progress < 0.26 {
                 activeCleanup?.progress = 0.26
             }
-            activeCleanup?.message = "Vaciando cachés del sistema…"
+            activeCleanup?.message = L("Purging system caches…")
         }
 
         let animator = startProgressAnimator(from: activeCleanup?.progress ?? 0.05)
@@ -793,7 +797,7 @@ final class AppModel: ObservableObject {
                 consumeFreeCleanCredit()
             }
             activeCleanup?.progress = 0.94
-            activeCleanup?.message = "Midiendo resultado…"
+            activeCleanup?.message = L("Measuring result…")
             try? await Task.sleep(nanoseconds: 500_000_000)
         }
         // Damos un instante al kernel para consolidar las páginas liberadas.
@@ -817,7 +821,7 @@ final class AppModel: ObservableObject {
         )
 
         activeCleanup?.progress = 1.0
-        activeCleanup?.message = "Listo"
+        activeCleanup?.message = L("Done")
 
         switch outcome {
         case .purged:
@@ -825,7 +829,7 @@ final class AppModel: ObservableObject {
         case .cancelled:
             if closed.isEmpty {
                 if kind != .automatic {
-                    showToast(ToastMessage(kind: .info, text: "Limpieza cancelada. No se modificó la caché del sistema."))
+                    showToast(ToastMessage(kind: .info, text: L("Cleanup cancelled. The system cache was not modified.")))
                 }
             } else {
                 lastCleanupReport = report
@@ -838,7 +842,7 @@ final class AppModel: ObservableObject {
             }
         case .failed(let message):
             if closed.isEmpty {
-                showToast(ToastMessage(kind: .error, text: "No se pudo limpiar: \(message)"))
+                showToast(ToastMessage(kind: .error, text: L("Could not clean: %@", message)))
             } else {
                 lastCleanupReport = report
             }
@@ -854,11 +858,11 @@ final class AppModel: ObservableObject {
     private func startProgressAnimator(from start: Double) -> Task<Void, Never> {
         Task { @MainActor [weak self] in
             let steps: [(progress: Double, message: String, delay: UInt64)] = [
-                (0.20, "Vaciando cachés del sistema…", 350_000_000),
-                (0.42, "Liberando páginas inactivas…", 650_000_000),
-                (0.64, "Solicitando al kernel…", 900_000_000),
-                (0.82, "Consolidando cambios…", 1_400_000_000),
-                (0.88, "Terminando la limpieza…", 2_000_000_000)
+                (0.20, L("Purging system caches…"), 350_000_000),
+                (0.42, L("Freeing inactive pages…"), 650_000_000),
+                (0.64, L("Requesting from kernel…"), 900_000_000),
+                (0.82, L("Consolidating changes…"), 1_400_000_000),
+                (0.88, L("Finishing cleanup…"), 2_000_000_000)
             ]
             for step in steps {
                 try? await Task.sleep(nanoseconds: step.delay)

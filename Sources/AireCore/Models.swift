@@ -16,17 +16,17 @@ public enum MemoryPressureLevel: String, Codable, Sendable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .normal: return "Presión normal"
-        case .warning: return "Presión moderada"
-        case .critical: return "Presión crítica"
+        case .normal: return L("Normal pressure")
+        case .warning: return L("Moderate pressure")
+        case .critical: return L("Critical pressure")
         }
     }
 
     public var shortTitle: String {
         switch self {
-        case .normal: return "Normal"
-        case .warning: return "Moderada"
-        case .critical: return "Crítica"
+        case .normal: return L("Normal")
+        case .warning: return L("Moderate")
+        case .critical: return L("Critical")
         }
     }
 }

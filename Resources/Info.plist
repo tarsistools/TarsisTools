@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>es</string>
+	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Aire de TarsisTools</string>
+	<string>Aire</string>
 	<key>CFBundleExecutable</key>
 	<string>Aire</string>
 	<key>CFBundleIconFile</key>
@@ -15,16 +15,22 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Aire de TarsisTools</string>
+	<string>Aire</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>CFBundleLocalizations</key>
 	<array>
+		<string>en</string>
 		<string>es</string>
+		<string>it</string>
+		<string>ru</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>zh</string>
 	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
@@ -35,7 +41,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 TarsisTools. Aire de TarsisTools.</string>
+	<string>© 2026 TarsisTools. Aire.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>

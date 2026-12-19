@@ -1,5 +1,5 @@
 #!/bin/bash
-# Construye Aire de TarsisTools.app (Intel + Apple Silicon), ejecuta las pruebas y genera DMG + ZIP.
+# Construye Aire.app (Intel + Apple Silicon), ejecuta las pruebas y genera DMG + ZIP.
 #
 # Uso:
 #   ./build.sh                 → pruebas + app universal + DMG
@@ -21,7 +21,7 @@ for arg in "$@"; do
 done
 
 echo "╭────────────────────────────────────────────────────────╮"
-echo "│  Aire de TarsisTools ${AIRE_VERSION} · compilación nativa para macOS  │"
+echo "│  Aire ${AIRE_VERSION} · compilación nativa para macOS  │"
 echo "╰────────────────────────────────────────────────────────╯"
 if [ "$AIRE_USING_SHIM" = "1" ]; then
     echo "    Nota: Command Line Tools tiene modulemaps duplicados; se usa un resource-dir aislado."

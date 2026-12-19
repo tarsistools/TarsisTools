@@ -1,10 +1,10 @@
-# Avisos de terceros y atribución — Aire de TarsisTools
+# Avisos de terceros y atribución — Aire
 
-**Versión:** 1.0 · **Fecha:** 19 de diciembre de 2026 · **Titular:** TarsisTools
+**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026 · **Titular:** TarsisTools
 
 ## 1. Titularidad de la App
 
-Aire de TarsisTools, su código fuente, su diseño de aviación de los años veinte, su emblema alado, su icono y su documentación son obra de **TarsisTools** y se distribuyen bajo los términos del [EULA](EULA.md). La publicación del código en GitHub tiene fines de transparencia, distribución y soporte; no convierte la App en software de código abierto ni autoriza su redistribución comercial por terceros.
+Aire, su código fuente, su diseño de aviación de los años veinte, su emblema alado, su icono y su documentación son obra de **TarsisTools** y se distribuyen bajo los términos del [EULA](EULA.md). La publicación del código en GitHub tiene fines de transparencia, distribución y soporte; no convierte la App en software de código abierto ni autoriza su redistribución comercial por terceros.
 
 ## 2. Tecnologías de Apple
 
@@ -37,7 +37,7 @@ La App **no incluye dependencias de terceros** de código abierto: no utiliza El
 
 ## 6. Datos de mercado y marcas de terceros
 
-La documentación de producto puede mencionar funciones habituales del sector de utilidades de memoria para Mac. Aire de TarsisTools es una implementación independiente con marca, diseño, código y documentación propios. Cualquier marca de terceros citada pertenece a su respectivo titular y se menciona únicamente con fines informativos o comparativos, sin implicar patrocinio ni afiliación.
+La documentación de producto puede mencionar funciones habituales del sector de utilidades de memoria para Mac. Aire es una implementación independiente con marca, diseño, código y documentación propios. Cualquier marca de terceros citada pertenece a su respectivo titular y se menciona únicamente con fines informativos o comparativos, sin implicar patrocinio ni afiliación.
 
 ## 7. Contacto
 

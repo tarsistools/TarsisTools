@@ -1,6 +1,7 @@
 import Foundation
 import Security
 import Darwin
+import AireCore
 
 enum PurgeOutcome: Equatable {
     case purged(output: String?)
@@ -80,7 +81,7 @@ final class PurgeService: @unchecked Sendable {
 
     private func runPurge() -> PurgeOutcome {
         guard let path = purgeExecutablePath() else {
-            return .unavailable("No se encontró la herramienta «purge» de macOS en este sistema.")
+            return .unavailable(L("The macOS “purge” tool was not found on this system."))
         }
 
         if geteuid() == 0 {
@@ -96,7 +97,7 @@ final class PurgeService: @unchecked Sendable {
             return .cancelled
         }
         guard authStatus == errAuthorizationSuccess, let authorization else {
-            return .failed("No se pudo autorizar la limpieza (código \(authStatus)).")
+            return .failed(L("Could not authorize the cleanup (code %d).", authStatus))
         }
 
         var pipe: UnsafeMutablePointer<FILE>?
@@ -116,7 +117,7 @@ final class PurgeService: @unchecked Sendable {
             return .cancelled
         }
         if execStatus == Self.deniedStatus {
-            return .failed("macOS denegó la autorización para vaciar la caché.")
+            return .failed(L("macOS denied authorization to purge the cache."))
         }
 
         // Si la API antigua no está disponible en este sistema, probamos AppleScript.
@@ -177,7 +178,7 @@ final class PurgeService: @unchecked Sendable {
         }
         let lowered = output.lowercased()
         if lowered.contains("unable to purge") || lowered.contains("operation not permitted") || lowered.contains("not permitted") {
-            return .failed("macOS no permitió vaciar la caché del sistema.")
+            return .failed(L("macOS did not allow purging the system cache."))
         }
         return .purged(output: output)
     }
@@ -201,7 +202,7 @@ final class PurgeService: @unchecked Sendable {
             if process.terminationStatus == 0 {
                 return .purged(output: out.isEmpty ? nil : out)
             }
-            return .failed(err.isEmpty ? (out.isEmpty ? "purge terminó con código \(process.terminationStatus)." : out) : err)
+            return .failed(err.isEmpty ? (out.isEmpty ? L("purge exited with code %d.", process.terminationStatus) : out) : err)
         } catch {
             return .failed(error.localizedDescription)
         }
@@ -229,7 +230,7 @@ final class PurgeService: @unchecked Sendable {
             if combined.contains("user canceled") || combined.contains("-128") || combined.contains("cancel") {
                 return .cancelled
             }
-            let message = !err.isEmpty ? err : (!out.isEmpty ? out : "No se pudo ejecutar la limpieza.")
+            let message = !err.isEmpty ? err : (!out.isEmpty ? out : L("Could not run the cleanup."))
             return .failed(message)
         } catch {
             return .failed(error.localizedDescription)

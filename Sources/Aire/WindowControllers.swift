@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import AireCore
 
 @MainActor
 final class SettingsWindowController: NSWindowController {
@@ -15,7 +16,7 @@ final class SettingsWindowController: NSWindowController {
             backing: .buffered,
             defer: false
         )
-        window.title = "Ajustes de Aire de TarsisTools"
+        window.title = L("Aire Settings")
         window.contentViewController = hosting
         window.setContentSize(NSSize(width: 820, height: 640))
         window.minSize = NSSize(width: 790, height: 600)
@@ -36,6 +37,10 @@ final class SettingsWindowController: NSWindowController {
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
+
+    func refreshLocalizedTitle() {
+        window?.title = L("Aire Settings")
+    }
 }
 
 @MainActor
@@ -55,7 +60,7 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Aire de TarsisTools — Torre de control"
+        window.title = L("Aire — Control Tower")
         window.contentViewController = hosting
         window.setContentSize(NSSize(width: 1000, height: 700))
         window.minSize = NSSize(width: 930, height: 640)
@@ -70,6 +75,10 @@ final class DashboardWindowController: NSObject, NSWindowDelegate {
     func present() {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func refreshLocalizedTitle() {
+        window.title = L("Aire — Control Tower")
     }
 
     nonisolated func windowWillClose(_ notification: Notification) {
@@ -104,7 +113,7 @@ final class PaywallWindowController: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Aire de TarsisTools — Edición Piloto"
+        window.title = L("Aire — Pilot Edition")
         window.contentViewController = hosting
         window.setContentSize(NSSize(width: 620, height: 700))
         window.isReleasedWhenClosed = false
@@ -119,6 +128,10 @@ final class PaywallWindowController: NSObject, NSWindowDelegate {
         window.center()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func refreshLocalizedTitle() {
+        window.title = L("Aire — Pilot Edition")
     }
 
     func closeWindow() {

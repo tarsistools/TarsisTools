@@ -335,7 +335,7 @@ struct OrnamentRule: View {
 
 // MARK: - Emblema alado
 
-/// Emblema de Aire de TarsisTools: rondana de latón con alas escalonadas y el viento en el centro.
+/// Emblema de Aire: rondana de latón con alas escalonadas y el viento en el centro.
 struct BrandMark: View {
     var size: CGFloat = 30
 
@@ -443,7 +443,7 @@ struct ProTag: View {
                     .strokeBorder(Theme.brass.opacity(outlined ? 0.8 : 0.0), lineWidth: 0.8)
             )
             .fixedSize()
-            .accessibilityLabel(text == "PRO" ? "Función Pro" : text)
+            .accessibilityLabel(text == "PRO" ? L("Pro feature") : text)
     }
 }
 
@@ -592,7 +592,7 @@ struct AirePrimaryButton: View {
         .animation(.easeOut(duration: 0.14), value: hovering)
         .animation(.easeInOut(duration: 0.2), value: progress)
         .help(title)
-        .accessibilityLabel(isWorking ? "\(title) en curso" : title)
+        .accessibilityLabel(isWorking ? L("%@ in progress", title) : title)
     }
 }
 
@@ -694,7 +694,7 @@ struct AireSwitch: View {
         .buttonStyle(.plain)
         .opacity(isDimmed ? 0.45 : 1)
         .disabled(isDimmed)
-        .accessibilityValue(isLocked ? (isOn ? "Activado, requiere Pro" : "Desactivado, requiere Pro") : (isOn ? "Activado" : "Desactivado"))
+        .accessibilityValue(isLocked ? (isOn ? L("On, requires Pro") : L("Off, requires Pro")) : (isOn ? L("On") : L("Off")))
     }
 }
 
@@ -829,7 +829,7 @@ struct AppInfo {
         if let override = ProcessInfo.processInfo.environment["AIRE_VERSION_OVERRIDE"], !override.isEmpty {
             return override
         }
-        return Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        return Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? AppConfig.version
     }
 
     static var build: String {
@@ -840,6 +840,6 @@ struct AppInfo {
     }
 
     static var versionLine: String {
-        "Versión \(version) (\(build))"
+        L("Version %@ (%@)", version, build)
     }
 }

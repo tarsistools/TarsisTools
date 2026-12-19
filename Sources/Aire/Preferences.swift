@@ -12,9 +12,9 @@ enum AppAppearance: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: return "Sistema"
-        case .light: return "Pergamino"
-        case .dark: return "Nocturno"
+        case .system: return L("System")
+        case .light: return L("Parchment")
+        case .dark: return L("Night")
         }
     }
 
@@ -46,10 +46,10 @@ enum AccentOption: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .laton: return "Latón"
-        case .carmesi: return "Carmesí"
-        case .patina: return "Pátina"
-        case .cielo: return "Cielo"
+        case .laton: return L("Brass")
+        case .carmesi: return L("Crimson")
+        case .patina: return L("Patina")
+        case .cielo: return L("Sky")
         }
     }
 }
@@ -74,6 +74,7 @@ final class Preferences: ObservableObject {
         case inactiveMinMemoryMB = "aire.inactiveMinMemoryMB"
         case ignoredBundleIDs = "aire.ignoredBundleIDs"
         case hotkeyEnabled = "aire.hotkeyEnabled"
+        case language = "aire.language"
     }
 
     static let defaultRefreshInterval: Double = 3
@@ -132,9 +133,18 @@ final class Preferences: ObservableObject {
     @Published var hotkeyEnabled: Bool {
         didSet { defaults.set(hotkeyEnabled, forKey: Key.hotkeyEnabled.rawValue); notifyChange() }
     }
+    @Published var language: AppLanguage {
+        didSet {
+            defaults.set(language.rawValue, forKey: Key.language.rawValue)
+            L10n.language = language
+            notifyChange()
+        }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        let storedLanguage = AppLanguage(rawValue: defaults.string(forKey: Key.language.rawValue) ?? "") ?? .system
+        L10n.language = storedLanguage
         defaults.register(defaults: [
             Key.showMenuBarIcon.rawValue: true,
             Key.refreshInterval.rawValue: Self.defaultRefreshInterval,
@@ -166,6 +176,7 @@ final class Preferences: ObservableObject {
         inactiveMinMemoryMB = defaults.double(forKey: Key.inactiveMinMemoryMB.rawValue)
         ignoredBundleIDs = defaults.stringArray(forKey: Key.ignoredBundleIDs.rawValue) ?? []
         hotkeyEnabled = defaults.bool(forKey: Key.hotkeyEnabled.rawValue)
+        language = storedLanguage
 
         // Sanea valores de versiones anteriores o ediciones manuales.
         refreshInterval = Self.sanitizeInterval(refreshInterval)

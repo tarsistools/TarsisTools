@@ -5,10 +5,10 @@
 set -euo pipefail
 
 AIRE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AIRE_VERSION="1.0"
-AIRE_BUILD_NUMBER="1"
+AIRE_VERSION="1.1"
+AIRE_BUILD_NUMBER="2"
 AIRE_BUNDLE_ID="com.tarsistools.aire"
-AIRE_APP_NAME="Aire de TarsisTools"
+AIRE_APP_NAME="Aire"
 AIRE_EXECUTABLE_NAME="Aire"
 
 # Directorio temporal de compilación. Se usa una ruta con sistema de archivos

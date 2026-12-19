@@ -10,8 +10,8 @@ enum DashboardTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .overview: return "Resumen"
-        case .apps: return "Apps"
+        case .overview: return L("Overview")
+        case .apps: return L("Apps")
         }
     }
 
@@ -32,9 +32,9 @@ enum AppFilter: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .all: return "Todas"
-        case .active: return "Activas"
-        case .inactive: return "Inactivas"
+        case .all: return L("All")
+        case .active: return L("Active")
+        case .inactive: return L("Idle")
         }
     }
 }
@@ -48,9 +48,9 @@ enum AppSort: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .memory: return "Mayor consumo"
-        case .name: return "Nombre (A–Z)"
-        case .idle: return "Más inactivas"
+        case .memory: return L("Most memory")
+        case .name: return L("Name (A–Z)")
+        case .idle: return L("Most idle")
         }
     }
 }
@@ -100,11 +100,11 @@ struct DashboardView: View {
         HStack(spacing: 10) {
             BrandMark(size: 32)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Aire de TarsisTools")
+                Text("Aire")
                     .font(.aireDisplay(16.5, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
-                Text("TORRE DE CONTROL · AERONÁUTICA DE MEMORIA")
+                Text(L("CONTROL TOWER · AERONAUTICS OF MEMORY"))
                     .font(.aireLabel(7.5, weight: .bold))
                     .tracking(1.3)
                     .foregroundStyle(Theme.brass)
@@ -114,13 +114,13 @@ struct DashboardView: View {
             Spacer(minLength: 10)
 
             if model.isPro {
-                ProTag(text: "EDICIÓN PILOTO")
+                ProTag(text: L("PILOT EDITION"))
             } else {
                 Button(action: { model.presentPaywall(.pilotEdition) }) {
                     HStack(spacing: 4) {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 7.5, weight: .bold))
-                        Text("PRO · \(FreeTierPolicy.priceLabel)")
+                        Text(L("PRO · %@", FreeTierPolicy.priceLabel))
                             .font(.aireLabel(8.6, weight: .bold))
                             .tracking(0.9)
                     }
@@ -130,7 +130,7 @@ struct DashboardView: View {
                     .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.brassBright))
                 }
                 .buttonStyle(.plain)
-                .help("Desbloquear la Edición Piloto por \(FreeTierPolicy.priceLabel), pago único")
+                .help(L("Unlock the Pilot Edition for %@, one-time payment", FreeTierPolicy.priceLabel))
             }
 
             HStack(spacing: 2) {
@@ -165,8 +165,8 @@ struct DashboardView: View {
             .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.surfaceMuted.opacity(0.85)))
             .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Theme.border, lineWidth: 1))
 
-            IconButton(systemImage: "arrow.clockwise", help: "Actualizar ahora", size: 30, action: { model.updateNow() })
-            IconButton(systemImage: "gearshape", help: "Ajustes (⌘,)", size: 30, action: { model.openSettings() })
+            IconButton(systemImage: "arrow.clockwise", help: L("Refresh now"), size: 30, action: { model.updateNow() })
+            IconButton(systemImage: "gearshape", help: L("Settings (⌘,)"), size: 30, action: { model.openSettings() })
         }
         .padding(.horizontal, 20)
         .padding(.top, 13)
@@ -230,12 +230,12 @@ private struct OverviewTab: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 AireOverline(
-                    text: active?.message ?? "Altímetro de memoria",
+                    text: active?.message ?? L("Memory altimeter"),
                     tint: busy ? prefs.accent.primary : Theme.brass,
                     size: 9
                 )
 
-                Text("MEMORIA DISPONIBLE")
+                Text(L("MEMORY AVAILABLE"))
                     .font(.aireLabel(9.2, weight: .bold))
                     .tracking(1.15)
                     .foregroundStyle(Theme.textSecondary)
@@ -246,7 +246,7 @@ private struct OverviewTab: View {
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                    Text("de \(MemoryFormat.bytes(snapshot.total))")
+                    Text(L("of %@", MemoryFormat.bytes(snapshot.total)))
                         .font(.aireBody(12.5, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
@@ -255,23 +255,23 @@ private struct OverviewTab: View {
                 HStack(spacing: 8) {
                     StatusPill(severity: model.severity)
                     if model.isPro {
-                        ProTag(text: "EDICIÓN PILOTO", outlined: true)
+                        ProTag(text: L("PILOT EDITION"), outlined: true)
                     } else {
-                        Text("PLAN GRATUITO · \(model.remainingFreeCleans) DE 3 LIBERACIONES HOY")
+                        Text(L("FREE PLAN · %ld OF 3 RELEASES LEFT TODAY", model.remainingFreeCleans))
                             .font(.aireLabel(8.5, weight: .bold))
                             .tracking(0.8)
                             .foregroundStyle(model.canUseFreeQuickClean ? Theme.textSecondary : Theme.danger)
                     }
-                    Text("\(snapshot.usedPercentRounded) % en uso · \(snapshot.availablePercentRounded) % libre")
+                    Text(L("%ld %% used · %ld %% free", snapshot.usedPercentRounded, snapshot.availablePercentRounded))
                         .font(.aireBody(11.2, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(busy ? "Limpieza en curso" : model.insight.title)
+                    Text(busy ? L("Cleanup in progress") : model.insight.title)
                         .font(.aireEditorial(14, weight: .semibold))
                         .foregroundStyle(busy ? prefs.accent.primary : Theme.toneColor(model.insight.tone, accent: prefs.accent))
-                    Text(busy ? "Puedes seguir usando tu Mac con normalidad. El progreso se muestra en el altímetro y en el botón." : model.insight.message)
+                    Text(busy ? L("You can keep using your Mac as usual. Progress is shown in the altimeter and the button.") : model.insight.message)
                         .font(.aireEditorial(12.5))
                         .foregroundStyle(Theme.textSecondary)
                         .lineSpacing(2)
@@ -282,7 +282,7 @@ private struct OverviewTab: View {
 
                 HStack(spacing: 9) {
                     AirePrimaryButton(
-                        title: busy ? (active?.kind == .deep ? "Optimizando" : "Liberando memoria") : "Liberar memoria",
+                        title: busy ? (active?.kind == .deep ? L("Optimizing") : L("Freeing memory")) : L("Free memory"),
                         systemImage: "sparkles",
                         isWorking: busy,
                         progress: active?.progress,
@@ -293,7 +293,7 @@ private struct OverviewTab: View {
                     .frame(width: 222)
 
                     AireSecondaryButton(
-                        title: "Limpieza profunda",
+                        title: L("Deep cleanup"),
                         systemImage: model.isPro ? "bolt.fill" : "lock.fill",
                         height: 38,
                         fontSize: 10.8,
@@ -302,7 +302,7 @@ private struct OverviewTab: View {
                     )
                     .disabled(busy)
                     .opacity(busy ? 0.45 : 1)
-                    .help(model.isPro ? "Cerrar apps inactivas y vaciar las cachés" : "Limpieza profunda · Edición Piloto")
+                    .help(model.isPro ? L("Close idle apps and purge system caches") : L("Deep cleanup · Pilot Edition"))
 
                     if !model.isPro && !busy {
                         PilotUpgradeButton { model.presentPaywall(.pilotEdition) }
@@ -320,18 +320,18 @@ private struct OverviewTab: View {
     private var statsRow: some View {
         let snapshot = model.snapshot
         let total = max(Double(snapshot.total), 1)
-        let swapValue = snapshot.swapTotal > 50_000_000 ? MemoryFormat.bytes(snapshot.swapUsed) : "En tierra"
+        let swapValue = snapshot.swapTotal > 50_000_000 ? MemoryFormat.bytes(snapshot.swapUsed) : L("Grounded")
         let swapDetail: String
         if snapshot.swapTotal > 50_000_000 {
-            swapDetail = "de \(MemoryFormat.bytes(snapshot.swapTotal)) en disco"
+            swapDetail = L("of %@ on disk", MemoryFormat.bytes(snapshot.swapTotal))
         } else {
-            swapDetail = "macOS no está usando swap"
+            swapDetail = L("macOS is not using swap")
         }
         return HStack(spacing: 14) {
             StatCard(
                 systemImage: "internaldrive.fill",
-                title: "Swap",
-                overline: "Red de seguridad",
+                title: L("Swap"),
+                overline: L("Safety net"),
                 value: swapValue,
                 detail: swapDetail,
                 tint: Theme.segmentWired,
@@ -339,19 +339,19 @@ private struct OverviewTab: View {
             )
             StatCard(
                 systemImage: "rectangle.compress.vertical",
-                title: "Memoria comprimida",
-                overline: "Carga comprimida",
+                title: L("Compressed memory"),
+                overline: L("Compressed load"),
                 value: MemoryFormat.bytes(snapshot.compressed),
-                detail: "\(Int((Double(snapshot.compressed) / total * 100).rounded())) % de la RAM está comprimida",
+                detail: L("%ld %% of RAM is compressed", Int((Double(snapshot.compressed) / total * 100).rounded())),
                 tint: Theme.segmentCompressed,
                 progress: Double(snapshot.compressed) / total
             )
             StatCard(
                 systemImage: "externaldrive.fill",
-                title: "Archivos en caché",
-                overline: "Bodega de archivos",
+                title: L("Cached files"),
+                overline: L("File hold"),
                 value: MemoryFormat.bytes(snapshot.cached),
-                detail: "Se libera automáticamente si hace falta",
+                detail: L("Released automatically when needed"),
                 tint: Theme.segmentCached,
                 progress: Double(snapshot.cached) / total
             )
@@ -369,18 +369,18 @@ private struct OverviewTab: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    AireOverline(text: "Bitácora de vuelo", size: 8)
-                    Text("Tendencia de uso")
+                    AireOverline(text: L("Flight log"), size: 8)
+                    Text(L("Usage trend"))
                         .font(.aireDisplay(13, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
-                    Text(span > 0 ? "Últimos \(MemoryFormat.duration(seconds: span))" : "Recopilando datos…")
+                    Text(span > 0 ? L("Last %@", MemoryFormat.duration(seconds: span)) : L("Collecting data…"))
                         .font(.aireBody(10.5, weight: .medium))
                         .foregroundStyle(Theme.textTertiary)
                 }
                 Spacer()
                 HStack(spacing: 12) {
-                    LegendDot(color: prefs.accent.primary, label: "En uso")
-                    LegendDot(color: Theme.borderStrong, label: "Disponible")
+                    LegendDot(color: prefs.accent.primary, label: L("In use"))
+                    LegendDot(color: Theme.borderStrong, label: L("Available"))
                 }
             }
 
@@ -403,15 +403,15 @@ private struct OverviewTab: View {
             .padding(.top, 2)
 
             HStack {
-                Text(span > 0 ? "Hace \(MemoryFormat.duration(seconds: span))" : "")
+                Text(span > 0 ? L("%@ ago", MemoryFormat.duration(seconds: span)) : "")
                     .font(.aireBody(10.2, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
                 Spacer()
-                Text("\(model.snapshot.usedPercentRounded) % usado ahora")
+                Text(L("%ld %% used now", model.snapshot.usedPercentRounded))
                     .font(.aireData(10.2, weight: .bold))
                     .foregroundStyle(Theme.textSecondary)
                 Spacer()
-                Text("Ahora")
+                Text(L("Now"))
                     .font(.aireBody(10.2, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
             }
@@ -424,13 +424,13 @@ private struct OverviewTab: View {
 
     private var compositionCard: some View {
         VStack(alignment: .leading, spacing: 9) {
-            AireOverline(text: "Composición de la RAM", size: 8)
-            Text("Carga a bordo")
+            AireOverline(text: L("RAM composition"), size: 8)
+            Text(L("On-board load"))
                 .font(.aireDisplay(13, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
 
             HStack {
-                Text("Total físico")
+                Text(L("Physical total"))
                     .font(.aireBody(11.2, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                 Spacer()
@@ -460,8 +460,8 @@ private struct LockedFlightLogCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    AireOverline(text: "Bitácora de vuelo", size: 8)
-                    Text("Tendencia de uso")
+                    AireOverline(text: L("Flight log"), size: 8)
+                    Text(L("Usage trend"))
                         .font(.aireDisplay(13, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -490,12 +490,12 @@ private struct LockedFlightLogCard: View {
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(Theme.brass)
                     }
-                    Text("Función de la Edición Piloto")
+                    Text(L("Pilot Edition feature"))
                         .font(.aireLabel(10, weight: .bold))
                         .textCase(.uppercase)
                         .tracking(0.9)
                         .foregroundStyle(Theme.textPrimary)
-                    Text("La gráfica de tendencia y las estadísticas ampliadas están reservadas a los pilotos.")
+                    Text(L("The trend chart and expanded statistics are reserved for pilots."))
                         .font(.aireBody(10.5, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.center)
@@ -503,7 +503,7 @@ private struct LockedFlightLogCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: 330)
                     AirePrimaryButton(
-                        title: "Desbloquear bitácora · \(FreeTierPolicy.priceLabel)",
+                        title: L("Unlock flight log · %@", FreeTierPolicy.priceLabel),
                         systemImage: "ticket.fill",
                         height: 33,
                         fontSize: 10.3,
@@ -685,7 +685,7 @@ private struct AppsTab: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Theme.brass)
-                TextField("Buscar por nombre o identificador…", text: $searchText)
+                TextField(L("Search by name or identifier…"), text: $searchText)
                     .textFieldStyle(.plain)
                     .font(.aireBody(12.2, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
@@ -696,7 +696,7 @@ private struct AppsTab: View {
                             .foregroundStyle(Theme.textTertiary)
                     }
                     .buttonStyle(.plain)
-                    .help("Limpiar búsqueda")
+                    .help(L("Clear search"))
                 }
             }
             .padding(.horizontal, 10)
@@ -713,7 +713,7 @@ private struct AppsTab: View {
             Spacer(minLength: 8)
 
             HStack(spacing: 6) {
-                Text("ORDENAR")
+                Text(L("SORT"))
                     .font(.aireLabel(8.3, weight: .bold))
                     .tracking(0.9)
                     .foregroundStyle(Theme.textTertiary)
@@ -786,7 +786,7 @@ private struct AppsTab: View {
     private var summaryRow: some View {
         let inactiveFootprint = inactiveApps.reduce(UInt64(0)) { $0 + $1.footprint }
         return HStack(spacing: 8) {
-            Text("\(filteredApps.count) de \(model.apps.count) apps · \(MemoryFormat.bytes(totalFilteredFootprint)) en memoria")
+            Text(L("%ld of %ld apps · %@ in memory", filteredApps.count, model.apps.count, MemoryFormat.bytes(totalFilteredFootprint)))
                 .font(.aireBody(11.2, weight: .medium))
                 .foregroundStyle(Theme.textSecondary)
 
@@ -796,7 +796,7 @@ private struct AppsTab: View {
                 HStack(spacing: 5) {
                     Image(systemName: "moon.zzz.fill")
                         .font(.system(size: 9, weight: .bold))
-                    Text("\(inactiveApps.count) \(inactiveApps.count == 1 ? "inactiva" : "inactivas") · \(MemoryFormat.bytes(inactiveFootprint))")
+                    Text(L("Idle: %ld · %@", inactiveApps.count, MemoryFormat.bytes(inactiveFootprint)))
                         .font(.aireLabel(8.8, weight: .bold))
                         .tracking(0.5)
                         .textCase(.uppercase)
@@ -806,7 +806,7 @@ private struct AppsTab: View {
                 .padding(.vertical, 3.5)
                 .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.brass.opacity(0.12)))
                 .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Theme.brass.opacity(0.4), lineWidth: 0.8))
-                .help("Apps inactivas de usuario. Las apps del sistema no se incluyen.")
+                .help(L("Idle user apps. System apps are not included."))
             }
 
             if let lastScan = model.lastAppsScan {
@@ -820,16 +820,16 @@ private struct AppsTab: View {
 
     private func appsUpdateLabel(since date: Date) -> String {
         let seconds = max(0, Int(Date().timeIntervalSince(date).rounded()))
-        return seconds < 2 ? "Apps al día" : "Apps actualizadas hace \(seconds) s"
+        return seconds < 2 ? L("Apps up to date") : L("Apps updated %ld s ago", seconds)
     }
 
     private var tableHeader: some View {
         HStack(spacing: 12) {
-            Text("App").frame(maxWidth: .infinity, alignment: .leading)
-            Text("Estado").frame(width: 136, alignment: .leading)
-            Text("Memoria").frame(width: 86, alignment: .trailing)
-            Text("Peso relativo").frame(width: 110, alignment: .leading)
-            Text("Acciones").frame(width: 120, alignment: .trailing)
+            Text(L("App")).frame(maxWidth: .infinity, alignment: .leading)
+            Text(L("Status")).frame(width: 136, alignment: .leading)
+            Text(L("Memory")).frame(width: 86, alignment: .trailing)
+            Text(L("Relative weight")).frame(width: 110, alignment: .leading)
+            Text(L("Actions")).frame(width: 120, alignment: .trailing)
         }
         .font(.aireLabel(8.2, weight: .bold))
         .textCase(.uppercase)
@@ -892,10 +892,10 @@ private struct AppsTab: View {
             Image(systemName: model.apps.isEmpty ? "square.stack.3d.up.slash" : "magnifyingglass")
                 .font(.system(size: 27, weight: .medium))
                 .foregroundStyle(Theme.brass)
-            Text(model.apps.isEmpty ? "Aún no hay apps registradas" : "Sin resultados en el manifiesto")
+            Text(model.apps.isEmpty ? L("No apps logged yet") : L("No results in the manifest"))
                 .font(.aireDisplay(15, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
-            Text(model.apps.isEmpty ? "El copiloto está leyendo las apps abiertas. En unos segundos aparecerán aquí." : "Prueba con otro nombre o cambia el filtro.")
+            Text(model.apps.isEmpty ? L("The copilot is reading open apps. They will appear here in a few seconds.") : L("Try another name or change the filter."))
                 .font(.aireEditorial(12))
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
@@ -964,7 +964,7 @@ private struct AppTableRow: View {
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
                     if isIgnored {
-                        ProTag(text: "IGNORADA", outlined: true)
+                        ProTag(text: L("IGNORED"), outlined: true)
                     }
                 }
                 Text(app.bundleIdentifier ?? "PID \(app.pid)")
@@ -979,13 +979,13 @@ private struct AppTableRow: View {
     @ViewBuilder
     private var statusBadge: some View {
         if app.isSystemApp {
-            badge(text: "Sistema", icon: "lock.fill", tint: Theme.textSecondary)
+            badge(text: L("System"), icon: "lock.fill", tint: Theme.textSecondary)
         } else if app.isActive {
-            badge(text: "Activa", icon: "circle.fill", tint: Theme.success)
+            badge(text: L("Active"), icon: "circle.fill", tint: Theme.success)
         } else if model.isPro, let idle = model.idleSeconds(for: app) {
-            badge(text: "Inactiva · \(MemoryFormat.duration(seconds: idle))", icon: "moon.fill", tint: Theme.warning)
+            badge(text: L("Idle · %@", MemoryFormat.duration(seconds: idle)), icon: "moon.fill", tint: Theme.warning)
         } else {
-            badge(text: "En segundo plano", icon: "circle.fill", tint: Theme.textTertiary)
+            badge(text: L("In background"), icon: "circle.fill", tint: Theme.textTertiary)
         }
     }
 
@@ -1022,7 +1022,7 @@ private struct AppTableRow: View {
             }
             .frame(height: 5)
 
-            Text("\(Int(share.rounded())) % de la RAM")
+            Text(L("%ld %% of RAM", Int(share.rounded())))
                 .font(.aireBody(9.2, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .lineLimit(1)
@@ -1035,7 +1035,7 @@ private struct AppTableRow: View {
             HStack(spacing: 4) {
                 Image(systemName: "lock.shield")
                     .font(.system(size: 9.5, weight: .semibold))
-                Text("Protegida")
+                Text(L("Protected"))
                     .font(.aireLabel(8.7, weight: .bold))
                     .textCase(.uppercase)
                     .tracking(0.5)
@@ -1045,32 +1045,32 @@ private struct AppTableRow: View {
             HStack(spacing: 6) {
                 DecoSpinner(color: Theme.brass, lineWidth: 1.5)
                     .frame(width: 12, height: 12)
-                Text("Cerrando…")
+                Text(L("Closing…"))
                     .font(.aireBody(10.5, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
             }
         } else {
             HStack(spacing: 4) {
                 AireSecondaryButton(
-                    title: "Cerrar",
+                    title: L("Close"),
                     height: 27,
                     fontSize: 9.2,
                     horizontalPadding: 9,
                     action: { Task { await model.closeApp(app) } }
                 )
-                .help("Cerrar \(app.name) de forma ordenada")
+                .help(L("Close %@ gracefully", app.name))
 
                 Menu {
-                    Button("Forzar cierre…", role: .destructive) {
+                    Button(L("Force Quit…"), role: .destructive) {
                         model.confirmForceClose(app)
                     }
                     Divider()
                     if isIgnored {
-                        Button("Dejar de ignorar") {
+                        Button(L("Stop ignoring")) {
                             model.setIgnored(app, false)
                         }
                     } else {
-                        Button("Ignorar avisos de inactividad") {
+                        Button(L("Ignore idle alerts")) {
                             model.setIgnored(app, true)
                         }
                     }
@@ -1084,7 +1084,7 @@ private struct AppTableRow: View {
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
-                .help("Más acciones para \(app.name)")
+                .help(L("More actions for %@", app.name))
             }
         }
     }
@@ -1092,21 +1092,21 @@ private struct AppTableRow: View {
     @ViewBuilder
     private var contextMenuContent: some View {
         if app.isSystemApp {
-            Text("\(app.name) es una app del sistema protegida")
+            Text(L("%@ is a protected system app", app.name))
         } else {
-            Button("Cerrar \(app.name)") {
+            Button(L("Close %@", app.name)) {
                 Task { await model.closeApp(app) }
             }
-            Button("Forzar cierre…") {
+            Button(L("Force Quit…")) {
                 model.confirmForceClose(app)
             }
             Divider()
             if isIgnored {
-                Button("Dejar de ignorar") {
+                Button(L("Stop ignoring")) {
                     model.setIgnored(app, false)
                 }
             } else {
-                Button("Ignorar avisos de inactividad") {
+                Button(L("Ignore idle alerts")) {
                     model.setIgnored(app, true)
                 }
             }

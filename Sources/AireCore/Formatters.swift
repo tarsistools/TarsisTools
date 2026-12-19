@@ -1,15 +1,15 @@
 import Foundation
 
-/// Formateo de magnitudes de memoria con convenciones españolas.
+/// Formateo de magnitudes de memoria adaptado al idioma activo de Aire.
 public enum MemoryFormat {
-    public static let locale = Locale(identifier: "es_ES")
+    public static var locale: Locale { L10n.locale }
 
     private static let kibibyte: UInt64 = 1024
     private static let mebibyte: UInt64 = 1024 * 1024
     private static let gibibyte: UInt64 = 1024 * 1024 * 1024
 
     /// Formatea bytes usando unidades binarias (las mismas que muestra Actividad Monitor).
-    /// Ejemplos: `7,6 GB`, `24 GB`, `512 MB`, `0 MB`.
+    /// Ejemplos: `7,6 GB` en español, `7.6 GB` en inglés, `24 GB`, `512 MB`, `0 MB`.
     public static func bytes(_ value: UInt64, forceDecimal: Bool = false) -> String {
         let number = Double(value)
         if value >= gibibyte {
@@ -70,28 +70,28 @@ public enum MemoryFormat {
         return (value * scale + 1e-9).rounded(.toNearestOrAwayFromZero) / scale
     }
 
-    /// "8 min", "1 h 12 min", "45 s".
+    /// "8 min", "1 h 12 min", "45 s" con las unidades del idioma activo.
     public static func duration(seconds: TimeInterval) -> String {
         let total = max(0, Int(seconds.rounded()))
-        if total < 60 { return "\(total) s" }
+        if total < 60 { return L("%ld s", total) }
         let minutes = total / 60
-        if minutes < 60 { return "\(minutes) min" }
+        if minutes < 60 { return L("%ld min", minutes) }
         let hours = minutes / 60
         let remainingMinutes = minutes % 60
-        if remainingMinutes == 0 { return "\(hours) h" }
-        return "\(hours) h \(remainingMinutes) min"
+        if remainingMinutes == 0 { return L("%ld h", hours) }
+        return L("%ld h %ld min", hours, remainingMinutes)
     }
 
     /// Describe una inactividad: "Inactiva hace 12 min", "Inactiva hace unos segundos".
     public static func inactivity(_ seconds: TimeInterval) -> String {
         let total = max(0, Int(seconds.rounded()))
-        if total < 60 { return "Inactiva hace unos segundos" }
-        return "Inactiva hace \(duration(seconds: TimeInterval(total)))"
+        if total < 60 { return L("Inactive for a few seconds") }
+        return L("Inactive for %@", duration(seconds: TimeInterval(total)))
     }
 
     public static func relativeUpdate(seconds: TimeInterval) -> String {
         let total = max(0, Int(seconds.rounded()))
-        if total < 2 { return "Actualizado ahora" }
-        return "Actualizado hace \(total) s"
+        if total < 2 { return L("Updated just now") }
+        return L("Updated %ld s ago", total)
     }
 }

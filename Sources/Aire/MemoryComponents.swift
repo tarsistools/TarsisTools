@@ -113,7 +113,7 @@ struct MemoryGauge: View {
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)
-                Text(isWorking ? "liberando" : "en uso")
+                Text(isWorking ? L("releasing") : L("in use"))
                     .font(.aireLabel(size * 0.070, weight: .bold))
                     .textCase(.uppercase)
                     .tracking(0.7)
@@ -126,8 +126,8 @@ struct MemoryGauge: View {
         .frame(width: size, height: size)
         .shadow(color: Color.black.opacity(0.22), radius: size * 0.055, x: 0, y: size * 0.03)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isWorking ? "Progreso de la limpieza" : "Altímetro de memoria en uso")
-        .accessibilityValue("\(Int((fraction * 100).rounded())) por ciento")
+        .accessibilityLabel(isWorking ? L("Cleanup progress") : L("Memory altimeter in use"))
+        .accessibilityValue(L("%ld percent", Int((fraction * 100).rounded())))
     }
 }
 
@@ -142,11 +142,11 @@ struct MemorySegment: Identifiable {
 
 func memorySegments(for snapshot: MemorySnapshot, accent: AccentOption) -> [MemorySegment] {
     [
-        MemorySegment(id: "apps", label: "Apps", value: snapshot.app, color: accent.primary),
-        MemorySegment(id: "wired", label: "Cableada", value: snapshot.wired, color: Theme.segmentWired),
-        MemorySegment(id: "compressed", label: "Comprimida", value: snapshot.compressed, color: Theme.segmentCompressed),
-        MemorySegment(id: "cached", label: "Caché", value: snapshot.cached, color: Theme.segmentCached),
-        MemorySegment(id: "free", label: "Libre", value: snapshot.free, color: Theme.segmentFree)
+        MemorySegment(id: "apps", label: L("Apps"), value: snapshot.app, color: accent.primary),
+        MemorySegment(id: "wired", label: L("Wired"), value: snapshot.wired, color: Theme.segmentWired),
+        MemorySegment(id: "compressed", label: L("Compressed"), value: snapshot.compressed, color: Theme.segmentCompressed),
+        MemorySegment(id: "cached", label: L("Cache"), value: snapshot.cached, color: Theme.segmentCached),
+        MemorySegment(id: "free", label: L("Free"), value: snapshot.free, color: Theme.segmentFree)
     ]
 }
 
@@ -177,8 +177,8 @@ struct MemoryBreakdownBar: View {
         }
         .frame(height: height)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Desglose de memoria")
-        .accessibilityValue("Apps \(MemoryFormat.bytes(snapshot.app)), cableada \(MemoryFormat.bytes(snapshot.wired)), comprimida \(MemoryFormat.bytes(snapshot.compressed)), caché \(MemoryFormat.bytes(snapshot.cached)), libre \(MemoryFormat.bytes(snapshot.free))")
+        .accessibilityLabel(L("Memory breakdown"))
+        .accessibilityValue(L("Apps %@, wired %@, compressed %@, cache %@, free %@", MemoryFormat.bytes(snapshot.app), MemoryFormat.bytes(snapshot.wired), MemoryFormat.bytes(snapshot.compressed), MemoryFormat.bytes(snapshot.cached), MemoryFormat.bytes(snapshot.free)))
     }
 }
 
@@ -216,7 +216,7 @@ struct SegmentLegend: View {
                         .foregroundStyle(Theme.textTertiary)
                         .frame(width: 26, alignment: .trailing)
                 }
-                .help("\(segment.label): \(MemoryFormat.bytes(segment.value)) de \(MemoryFormat.bytes(snapshot.total))")
+                .help(L("%@: %@ of %@", segment.label, MemoryFormat.bytes(segment.value), MemoryFormat.bytes(snapshot.total)))
             }
         }
     }
@@ -268,7 +268,7 @@ struct CleanupReportBanner: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Descartar resultado")
+                .help(L("Dismiss result"))
             }
         }
         .padding(9)
@@ -312,12 +312,12 @@ struct InactiveAlertBanner: View {
                     .foregroundStyle(Theme.brass)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text("\(candidate.name) está inactiva")
+                Text(L("%@ is idle", candidate.name))
                     .font(.aireBody(11.8, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
-                Text("Hace \(MemoryFormat.duration(seconds: candidate.idleSeconds)) · Usa \(MemoryFormat.bytes(candidate.footprint))")
+                Text(L("Idle for %@ · Uses %@", MemoryFormat.duration(seconds: candidate.idleSeconds), MemoryFormat.bytes(candidate.footprint)))
                     .font(.aireBody(10.2, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .lineLimit(1)
@@ -331,7 +331,7 @@ struct InactiveAlertBanner: View {
                             DecoSpinner(color: Theme.brassInk, lineWidth: 1.4)
                                 .frame(width: 10, height: 10)
                         } else {
-                            Text("Cerrar")
+                            Text(L("Close"))
                                 .font(.aireLabel(9.4, weight: .bold))
                                 .textCase(.uppercase)
                                 .tracking(0.6)
@@ -345,10 +345,10 @@ struct InactiveAlertBanner: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isClosing)
-                .help("Cerrar \(candidate.name) de forma ordenada")
+                .help(L("Close %@ gracefully", candidate.name))
 
                 Button(action: { model.ignoreInactiveCandidate() }) {
-                    Text("Ignorar")
+                    Text(L("Ignore"))
                         .font(.aireLabel(9.2, weight: .bold))
                         .textCase(.uppercase)
                         .tracking(0.5)
@@ -359,7 +359,7 @@ struct InactiveAlertBanner: View {
                         .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(Theme.borderStrong.opacity(0.6), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
-                .help("No volver a avisar sobre \(candidate.name)")
+                .help(L("Don't alert about %@ again", candidate.name))
             }
             .fixedSize()
         }
@@ -389,18 +389,18 @@ struct PopoverHogRow: View {
     }
 
     private var subtitle: String {
-        if app.isSystemApp { return "Sistema · protegida" }
+        if app.isSystemApp { return L("System · protected") }
         var parts: [String] = []
         if app.isActive {
-            parts.append("Activa")
-            if app.processCount > 1 { parts.append("\(app.processCount) procesos") }
+            parts.append(L("Active"))
+            if app.processCount > 1 { parts.append(L("%ld processes", app.processCount)) }
         } else if model.isPro, let idle = model.idleSeconds(for: app) {
             parts.append(MemoryFormat.inactivity(idle))
-            if idle >= 60, app.processCount > 1 { parts.append("\(app.processCount) proc.") }
+            if idle >= 60, app.processCount > 1 { parts.append(L("%ld proc.", app.processCount)) }
         } else {
-            parts.append("En segundo plano")
+            parts.append(L("In background"))
         }
-        if model.isIgnored(app) { parts.append("Ignorada") }
+        if model.isIgnored(app) { parts.append(L("Ignored")) }
         return parts.joined(separator: " · ")
     }
 
@@ -456,7 +456,7 @@ struct PopoverHogRow: View {
             Image(systemName: "lock.fill")
                 .font(.system(size: 9, weight: .semibold))
                 .foregroundStyle(Theme.textTertiary)
-                .help("\(app.name) es una app del sistema y está protegida")
+                .help(L("%@ is a system app and is protected", app.name))
         } else {
             Button(action: { Task { await model.closeApp(app) } }) {
                 Image(systemName: "xmark")
@@ -468,28 +468,28 @@ struct PopoverHogRow: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Cerrar \(app.name)")
-            .accessibilityLabel("Cerrar \(app.name)")
+            .help(L("Close %@", app.name))
+            .accessibilityLabel(L("Close %@", app.name))
         }
     }
 
     @ViewBuilder
     private var contextMenuContent: some View {
         if !app.isSystemApp {
-            Button("Cerrar \(app.name)") {
+            Button(L("Close %@", app.name)) {
                 Task { await model.closeApp(app) }
             }
-            Button("Forzar cierre…") {
+            Button(L("Force Quit…")) {
                 model.confirmForceClose(app)
             }
             Divider()
         }
         if model.isIgnored(app) {
-            Button("Dejar de ignorar") {
+            Button(L("Stop ignoring")) {
                 model.setIgnored(app, false)
             }
         } else {
-            Button("Ignorar avisos de inactividad") {
+            Button(L("Ignore idle alerts")) {
                 model.setIgnored(app, true)
             }
         }
@@ -547,8 +547,8 @@ struct MemoryChart: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Gráfica de memoria usada")
-        .accessibilityValue(samples.last.map { "\($0.usedPercentRounded) por ciento en uso" } ?? "Sin datos")
+        .accessibilityLabel(L("Memory usage chart"))
+        .accessibilityValue(samples.last.map { L("%ld percent in use", $0.usedPercentRounded) } ?? L("No data"))
     }
 
     private func chartPoints(width: CGFloat, height: CGFloat) -> [CGPoint] {

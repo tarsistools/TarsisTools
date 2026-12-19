@@ -17,13 +17,13 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return "General"
-        case .menuBar: return "Barra de menús"
-        case .appearance: return "Apariencia"
-        case .cleanup: return "Limpieza"
-        case .alerts: return "Alertas"
-        case .license: return "Licencia"
-        case .about: return "Acerca de"
+        case .general: return L("General")
+        case .menuBar: return L("Menu Bar")
+        case .appearance: return L("Appearance")
+        case .cleanup: return L("Cleanup")
+        case .alerts: return L("Alerts")
+        case .license: return L("License")
+        case .about: return L("About")
         }
     }
 
@@ -41,13 +41,13 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
     var subtitle: String {
         switch self {
-        case .general: return "Inicio, rendimiento y atajo de teclado."
-        case .menuBar: return "Elige qué información ves siempre a mano."
-        case .appearance: return "Temas Pergamino y Nocturno y pigmentos de cabina."
-        case .cleanup: return "Controla cuándo y cómo se libera la memoria."
-        case .alerts: return "Avisos de apps inactivas y lista de ignoradas."
-        case .license: return "Edición Piloto, compra y activación de tu clave Polar."
-        case .about: return "Información, privacidad y atajos."
+        case .general: return L("Launch, performance and keyboard shortcut.")
+        case .menuBar: return L("Choose what information is always at hand.")
+        case .appearance: return L("Parchment and Night themes and cockpit pigments.")
+        case .cleanup: return L("Control when and how memory is released.")
+        case .alerts: return L("Idle app alerts and ignored list.")
+        case .license: return L("Pilot Edition, purchase and activation of your Polar key.")
+        case .about: return L("Information, privacy and shortcuts.")
         }
     }
 }
@@ -78,12 +78,12 @@ struct SettingsView: View {
             HStack(spacing: 9) {
                 BrandMark(size: 30)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Aire de TarsisTools")
+                    Text("Aire")
                         .font(.aireDisplay(12.5, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                    Text("AJUSTES DE VUELO")
+                    Text(L("FLIGHT SETTINGS"))
                         .font(.aireLabel(7, weight: .bold))
                         .tracking(1.25)
                         .foregroundStyle(Theme.brass)
@@ -114,7 +114,7 @@ struct SettingsView: View {
             Spacer(minLength: 12)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Aire de TarsisTools")
+                Text("Aire")
                     .font(.aireLabel(10, weight: .bold))
                     .tracking(0.4)
                     .foregroundStyle(Theme.textSecondary)
@@ -138,7 +138,7 @@ struct SettingsView: View {
 
     private func badge(for item: SettingsSection) -> String? {
         guard item == .license else { return nil }
-        return model.isPro ? "PILOTO" : "PRO"
+        return model.isPro ? L("PILOT") : "PRO"
     }
 
     private var content: some View {
@@ -148,7 +148,7 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 15) {
                     VStack(alignment: .leading, spacing: 3) {
-                        AireOverline(text: "Cabina de mando · \(AppConfig.company)", size: 8.2)
+                        AireOverline(text: L("Flight deck · %@", AppConfig.company), size: 8.2)
                         Text(section.title)
                             .font(.aireDisplay(22, weight: .bold))
                             .foregroundStyle(Theme.textPrimary)
@@ -364,9 +364,28 @@ private struct GeneralSettingsSection: View {
     var body: some View {
         VStack(spacing: 13) {
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "power", title: "Inicio", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "globe", title: L("Language"), tint: Theme.brass)
 
-                SettingRow("Abrir Aire de TarsisTools al iniciar sesión", subtitle: loginItem.statusDetail) {
+                SettingRow(
+                    L("Interface language"),
+                    subtitle: L("English is the primary language. With System selected, Aire uses your Mac's language when available and falls back to English.")
+                ) {
+                    Picker("", selection: $prefs.language) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.nativeName).tag(language)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .frame(width: 172)
+                }
+            }
+            .cardStyle(padding: 15)
+
+            VStack(alignment: .leading, spacing: 12) {
+                SettingsCardHeader(systemImage: "power", title: L("Startup"), tint: Theme.brass)
+
+                SettingRow(L("Open Aire at login"), subtitle: loginItem.statusDetail) {
                     AireSwitch(
                         isOn: Binding(
                             get: { loginItem.isEnabled || loginItem.requiresApproval },
@@ -381,11 +400,11 @@ private struct GeneralSettingsSection: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Theme.warning)
-                        Text("macOS pide tu aprobación para abrir Aire de TarsisTools al iniciar sesión.")
+                        Text(L("macOS requires your approval to open Aire at login."))
                             .font(.aireBody(11, weight: .medium))
                             .foregroundStyle(Theme.textSecondary)
                         Spacer(minLength: 4)
-                        Button("Abrir Ajustes del Sistema") { loginItem.openSystemSettings() }
+                        Button(L("Open System Settings")) { loginItem.openSystemSettings() }
                             .buttonStyle(.plain)
                             .font(.aireLabel(9.5, weight: .bold))
                             .foregroundStyle(Theme.brass)
@@ -404,17 +423,17 @@ private struct GeneralSettingsSection: View {
             .cardStyle(padding: 15)
 
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "gauge.with.needle", title: "Rendimiento", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "gauge.with.needle", title: L("Performance"), tint: Theme.brass)
 
                 SettingRow(
-                    "Frecuencia de actualización",
-                    subtitle: "Cada cuánto se leen las métricas con el panel cerrado. Con el panel abierto, Aire de TarsisTools actualiza cada 1,5 s."
+                    L("Refresh frequency"),
+                    subtitle: L("How often metrics are read while the panel is closed. With the panel open, Aire refreshes every 1.5 s.")
                 ) {
                     Picker("", selection: $prefs.refreshInterval) {
-                        Text("2 segundos").tag(2.0)
-                        Text("3 segundos").tag(3.0)
-                        Text("5 segundos").tag(5.0)
-                        Text("10 segundos").tag(10.0)
+                        Text(L("2 seconds")).tag(2.0)
+                        Text(L("3 seconds")).tag(3.0)
+                        Text(L("5 seconds")).tag(5.0)
+                        Text(L("10 seconds")).tag(10.0)
                     }
                     .labelsHidden()
                     .pickerStyle(.menu)
@@ -424,8 +443,8 @@ private struct GeneralSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Atajo global",
-                    subtitle: "Pulsa ⌥⌘M en cualquier app para abrir o cerrar Aire de TarsisTools."
+                    L("Global shortcut"),
+                    subtitle: L("Press ⌥⌘M in any app to open or close Aire.")
                 ) {
                     AireSwitch(isOn: $prefs.hotkeyEnabled, accent: prefs.accent)
                 }
@@ -433,8 +452,8 @@ private struct GeneralSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Vista compacta",
-                    subtitle: "Muestra solo lo esencial: altímetro, memoria disponible, presión y el botón de liberar. Puedes cambiarla desde el propio panel.",
+                    L("Compact view"),
+                    subtitle: L("Shows only the essentials: altimeter, available memory, pressure and the release button. You can switch it from the panel itself."),
                     badge: "PRO"
                 ) {
                     AireSwitch(
@@ -449,7 +468,7 @@ private struct GeneralSettingsSection: View {
 
             SettingsNote(
                 systemImage: "leaf.fill",
-                text: "Aire de TarsisTools no lanza procesos auxiliares para medir: consulta el kernel directamente y solo lee las apps cuando el panel está abierto o cuando los avisos de inactividad están activos.",
+                text: L("Aire launches no helper processes to measure: it queries the kernel directly and only reads apps when the panel is open or idle alerts are active."),
                 tint: Theme.success
             )
             .cardStyle(padding: 11, cornerRadius: 9, fill: Theme.surface.opacity(0.55))
@@ -520,7 +539,7 @@ private struct MenuBarSettingsSection: View {
     var body: some View {
         VStack(spacing: 13) {
             VStack(alignment: .leading, spacing: 11) {
-                SettingsCardHeader(systemImage: "menubar.rectangle", title: "Vista previa en la barra de menús", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "menubar.rectangle", title: L("Menu bar preview"), tint: Theme.brass)
 
                 HStack {
                     Spacer()
@@ -552,7 +571,7 @@ private struct MenuBarSettingsSection: View {
                 .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.surfaceMuted.opacity(0.7)))
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Theme.border.opacity(0.75), lineWidth: 0.9))
 
-                Text("El icono y el texto pasan a tono latón cuando la memoria está justa y a granate cuando es crítica.")
+                Text(L("The icon and text turn brass when memory is tight and crimson when it is critical."))
                     .font(.aireEditorial(11.8))
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -560,13 +579,13 @@ private struct MenuBarSettingsSection: View {
             .cardStyle(padding: 15)
 
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "textformat.123", title: "Contenido de la barra", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "textformat.123", title: L("Menu bar content"), tint: Theme.brass)
 
                 if !model.isPro {
                     SettingsProBanner(
                         reason: .menuBarCustomization,
-                        title: "Personaliza tu barra de menús",
-                        message: "Elige formato, emblema y umbrales de aviso y crítico."
+                        title: L("Customize your menu bar"),
+                        message: L("Choose format, emblem and warning and critical thresholds.")
                     )
                 }
 
@@ -582,8 +601,8 @@ private struct MenuBarSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Mostrar emblema",
-                    subtitle: "Acompaña al texto con la marca de Aire. En modo «Solo icono» siempre se muestra.",
+                    L("Show emblem"),
+                    subtitle: L("Shows the Aire mark next to the text. In “Icon only” mode it is always shown."),
                     badge: "PRO"
                 ) {
                     AireSwitch(
@@ -598,8 +617,8 @@ private struct MenuBarSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Umbral crítico",
-                    subtitle: "Con menos de \(Int(prefs.criticalThreshold)) % de memoria disponible, el icono pasa a granate y se considera crítico.",
+                    L("Critical threshold"),
+                    subtitle: L("With less than %ld %% of available memory, the icon turns crimson and it is considered critical.", Int(prefs.criticalThreshold)),
                     badge: "PRO"
                 ) {
                     HStack(spacing: 10) {
@@ -617,8 +636,8 @@ private struct MenuBarSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Aviso de memoria baja",
-                    subtitle: "El icono pasa a latón con menos de \(Int(prefs.autoRefreshThreshold)) % disponible. Es el mismo umbral que usa la limpieza automática.",
+                    L("Low memory warning"),
+                    subtitle: L("The icon turns brass with less than %ld %% available. It is the same threshold used by automatic cleanup.", Int(prefs.autoRefreshThreshold)),
                     badge: "PRO"
                 ) {
                     HStack(spacing: 10) {
@@ -637,7 +656,7 @@ private struct MenuBarSettingsSection: View {
 
             SettingsNote(
                 systemImage: "info.circle.fill",
-                text: "El umbral crítico nunca puede ser mayor que el umbral de aviso: si subes uno, Aire de TarsisTools ajusta el otro automáticamente."
+                text: L("The critical threshold can never be higher than the warning threshold: if you raise one, Aire adjusts the other automatically.")
             )
             .cardStyle(padding: 11, cornerRadius: 9, fill: Theme.surface.opacity(0.55))
         }
@@ -645,10 +664,10 @@ private struct MenuBarSettingsSection: View {
 
     private func shortTitle(for mode: MenuBarDisplayMode) -> String {
         switch mode {
-        case .percentage: return "Porcentaje"
-        case .used: return "Usado"
-        case .available: return "Disponible"
-        case .iconOnly: return "Solo icono"
+        case .percentage: return L("Percentage")
+        case .used: return L("Used")
+        case .available: return L("Available")
+        case .iconOnly: return L("Icon only")
         }
     }
 }
@@ -662,13 +681,13 @@ private struct AppearanceSettingsSection: View {
     var body: some View {
         VStack(spacing: 13) {
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "circle.lefthalf.filled", title: "Tema de cabina", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "circle.lefthalf.filled", title: L("Cockpit theme"), tint: Theme.brass)
 
                 if !model.isPro {
                     SettingsProBanner(
                         reason: .appearanceCustomization,
-                        title: "Cabina a tu gusto",
-                        message: "Temas Pergamino y Nocturno y los cuatro pigmentos de la Edición Piloto."
+                        title: L("Cockpit to your taste"),
+                        message: L("Parchment and Night themes and the four Pilot Edition pigments.")
                     )
                 }
 
@@ -683,7 +702,7 @@ private struct AppearanceSettingsSection: View {
                 }
                 .opacity(model.isPro ? 1 : 0.62)
 
-                Text("«Sistema» sigue la apariencia de macOS. «Pergamino» y «Nocturno» fijan la cabina en día o noche. El cambio se aplica al instante en el panel, las ventanas y la barra de menús.")
+                Text(L("“System” follows the macOS appearance. “Parchment” and “Night” lock the cockpit to day or night. The change applies instantly to the panel, windows and menu bar."))
                     .font(.aireEditorial(11.8))
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -691,7 +710,7 @@ private struct AppearanceSettingsSection: View {
             .cardStyle(padding: 15)
 
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "paintbrush.fill", title: "Pigmentos de cabina", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "paintbrush.fill", title: L("Cockpit pigments"), tint: Theme.brass)
 
                 HStack(spacing: 18) {
                     ForEach(AccentOption.allCases) { option in
@@ -728,12 +747,12 @@ private struct AppearanceSettingsSection: View {
                         }
                         .buttonStyle(.plain)
                         .opacity(model.isPro || prefs.accent == option ? 1 : 0.62)
-                        .accessibilityLabel("Pigmento \(option.title)")
+                        .accessibilityLabel(L("Pigment %@", option.title))
                         .accessibilityAddTraits(prefs.accent == option ? .isSelected : [])
                     }
                     Spacer(minLength: 0)
                 }
-                Text("El pigmento tiñe el altímetro, los botones principales, las gráficas, los interruptores y los elementos seleccionados.")
+                Text(L("The pigment tints the altimeter, primary buttons, charts, switches and selected elements."))
                     .font(.aireEditorial(11.8))
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -831,7 +850,7 @@ private struct AppearancePreviewCard: View {
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
         .animation(.easeOut(duration: 0.12), value: hovering)
-        .accessibilityLabel("Tema \(option.title)")
+        .accessibilityLabel(L("Theme %@", option.title))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -858,21 +877,21 @@ private struct CleanupSettingsSection: View {
     var body: some View {
         VStack(spacing: 13) {
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "sparkles", title: "Copiloto automático", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "sparkles", title: L("Automatic copilot"), tint: Theme.brass)
 
                 if !model.isPro {
                     SettingsProBanner(
                         reason: .autoCleanup,
-                        title: "Copiloto automático",
-                        message: "Limpieza por umbral, avisos de apps inactivas y bitácora de vuelo."
+                        title: L("Automatic copilot"),
+                        message: L("Threshold cleanup, idle app alerts and flight log.")
                     )
                 }
 
                 SettingRow(
-                    "Liberar cuando la memoria esté baja",
+                    L("Free memory when it runs low"),
                     subtitle: prefs.autoRefreshEnabled
-                        ? "Si la memoria disponible baja del umbral, Aire de TarsisTools vaciará las cachés del sistema. macOS puede pedirte autorización de administrador."
-                        : "Desactivado: Aire de TarsisTools solo te avisará con el icono de latón o granate, sin vaciar nada por su cuenta.",
+                        ? L("If available memory drops below the threshold, Aire will purge system caches. macOS may ask for administrator authorization.")
+                        : L("Off: Aire will only warn you with the brass or crimson icon, without purging anything on its own."),
                     badge: "PRO"
                 ) {
                     AireSwitch(
@@ -886,8 +905,8 @@ private struct CleanupSettingsSection: View {
                 DividerLine()
 
                 SettingRow(
-                    "Umbral de memoria disponible",
-                    subtitle: "Se usa para el aviso de latón y para decidir cuándo limpiar automáticamente. Hay un margen de 45 s tras abrir Aire para evitar avisos inesperados al arrancar.",
+                    L("Available memory threshold"),
+                    subtitle: L("Used for the brass warning and to decide when to clean automatically. There is a 45 s margin after opening Aire to avoid unexpected warnings at launch."),
                     badge: "PRO"
                 ) {
                     HStack(spacing: 10) {
@@ -905,11 +924,11 @@ private struct CleanupSettingsSection: View {
                 DividerLine()
 
                 HStack(spacing: 8) {
-                    Text("Estado actual")
+                    Text(L("Current status"))
                         .font(.aireBody(12, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Spacer()
-                    Text("\(model.snapshot.availablePercentRounded) % disponible")
+                    Text(L("%ld %% available", model.snapshot.availablePercentRounded))
                         .font(.aireData(10.8, weight: .bold))
                         .foregroundStyle(Theme.textSecondary)
                     StatusPill(severity: model.severity, short: true)
@@ -922,11 +941,11 @@ private struct CleanupSettingsSection: View {
                         .font(.system(size: 11, weight: .bold))
                         .foregroundStyle(model.isPro ? Theme.success : Theme.brass)
                     if model.isPro {
-                        Text("Edición Piloto activa: liberaciones rápidas ilimitadas y copiloto disponible.")
+                        Text(L("Pilot Edition active: unlimited quick releases and copilot available."))
                             .font(.aireBody(11, weight: .medium))
                             .foregroundStyle(Theme.textSecondary)
                     } else {
-                        Text("Plan gratuito: te quedan \(model.remainingFreeCleans) de 3 liberaciones rápidas de caché hoy.")
+                        Text(L("Free plan: %ld of 3 quick cache releases left today.", model.remainingFreeCleans))
                             .font(.aireBody(11, weight: .medium))
                             .foregroundStyle(Theme.textSecondary)
                         Spacer(minLength: 4)
@@ -937,31 +956,31 @@ private struct CleanupSettingsSection: View {
             .cardStyle(padding: 15)
 
             VStack(alignment: .leading, spacing: 12) {
-                SettingsCardHeader(systemImage: "wand.and.stars", title: "Cómo limpia Aire de TarsisTools", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "wand.and.stars", title: L("How Aire cleans"), tint: Theme.brass)
 
                 SettingsNumberedStep(
                     number: 1,
-                    text: "Plan gratuito: monitor en vivo, desglose completo, cierre manual de apps y 3 liberaciones rápidas de caché al día. La cuota se reinicia a medianoche.",
+                    text: L("Free plan: live monitor, full breakdown, manual app closing and 3 quick cache releases per day. The quota resets at midnight."),
                     tint: Theme.brass
                 )
                 SettingsNumberedStep(
                     number: 2,
-                    text: "Edición Piloto: liberaciones ilimitadas, limpieza profunda guiada, copiloto automático por umbral, avisos de apps inactivas, notificaciones y bitácora de vuelo.",
+                    text: L("Pilot Edition: unlimited releases, guided deep cleanup, threshold automatic copilot, idle app alerts, notifications and flight log."),
                     tint: Theme.brass
                 )
                 SettingsNumberedStep(
                     number: 3,
-                    text: "Limpieza con purge: ejecuta la utilidad de Apple tras pedirte autorización de administrador. La contraseña se escribe siempre en el diálogo de macOS; la app nunca la ve.",
+                    text: L("Purge cleanup: runs Apple's utility after asking for administrator authorization. The password is always typed in the macOS dialog; the app never sees it."),
                     tint: Theme.brass
                 )
                 SettingsNumberedStep(
                     number: 4,
-                    text: "Protección: nunca cierra apps del sistema ni las que hayas ignorado. Tampoco fuerza el cierre salvo que lo pidas desde el menú contextual.",
+                    text: L("Protection: never closes system apps or apps you have ignored. It never forces a quit unless you ask from the context menu."),
                     tint: Theme.brass
                 )
                 SettingsNumberedStep(
                     number: 5,
-                    text: "Sin rastros: no instala ayudantes permanentes, no modifica archivos y solo se conecta a Polar para activar o validar tu licencia.",
+                    text: L("No traces: installs no permanent helpers, modifies no files and only connects to Polar to activate or validate your license."),
                     tint: Theme.brass
                 )
             }
@@ -969,7 +988,7 @@ private struct CleanupSettingsSection: View {
 
             SettingsNote(
                 systemImage: "lightbulb.fill",
-                text: "La caché acelera macOS: vaciarla no siempre hace que todo vaya más rápido. Cerrar una app pesada libera memoria real; vaciar la caché solo la reasigna. Por eso Aire separa ambas opciones.",
+                text: L("Cache speeds up macOS: purging it does not always make everything faster. Closing a heavy app frees real memory; purging cache only reassigns it. That is why Aire keeps both options separate."),
                 tint: Theme.warning
             )
             .cardStyle(padding: 11, cornerRadius: 9, fill: Theme.surface.opacity(0.55))
@@ -993,8 +1012,8 @@ private struct AlertsSettingsSection: View {
             } else {
                 SettingsProBanner(
                     reason: .inactiveAlerts,
-                    title: "Alertas de apps inactivas",
-                    message: "Vigila las apps que llevan demasiado tiempo en segundo plano y ciérralas o ignóralas con un clic."
+                    title: L("Idle app alerts"),
+                    message: L("Watch apps that have been in the background for too long and close or ignore them with one click.")
                 )
                 .cardStyle(padding: 11, cornerRadius: 9, fill: Theme.surface.opacity(0.55))
                 alertsPreviewCard
@@ -1012,17 +1031,17 @@ private struct AlertsSettingsSection: View {
 
     private var alertsPreviewCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SettingsCardHeader(systemImage: "bell.badge.fill", title: "Cómo funciona el copiloto de alertas", tint: Theme.brass)
-            SettingsNumberedStep(number: 1, text: "Aire de TarsisTools mide cuánto tiempo lleva una app sin ser la que tienes en primer plano; nunca usa su fecha de lanzamiento para alertar.", tint: Theme.brass)
-            SettingsNumberedStep(number: 2, text: "Solo avisa si la app supera el tiempo de inactividad y el consumo mínimo que elijas. Las apps del sistema y las ignoradas nunca generan avisos.", tint: Theme.brass)
-            SettingsNumberedStep(number: 3, text: "El aviso aparece dentro del panel y, si lo activas, también en el Centro de notificaciones con acciones para cerrar la app o ignorarla.", tint: Theme.brass)
-            SettingsNumberedStep(number: 4, text: "Puedes configurar el tiempo, el consumo mínimo y la lista de apps ignoradas desde esta misma sección al activar la Edición Piloto.", tint: Theme.brass)
+            SettingsCardHeader(systemImage: "bell.badge.fill", title: L("How the alert copilot works"), tint: Theme.brass)
+            SettingsNumberedStep(number: 1, text: L("Aire measures how long an app has not been in the foreground; it never uses its launch date to alert."), tint: Theme.brass)
+            SettingsNumberedStep(number: 2, text: L("It only alerts if the app exceeds the idle time and minimum usage you choose. System and ignored apps never generate alerts."), tint: Theme.brass)
+            SettingsNumberedStep(number: 3, text: L("The alert appears inside the panel and, if enabled, also in Notification Center with actions to close or ignore the app."), tint: Theme.brass)
+            SettingsNumberedStep(number: 4, text: L("You can set the time, minimum usage and ignored app list from this same section when you activate the Pilot Edition."), tint: Theme.brass)
             OrnamentRule().padding(.vertical, 2)
-            Text("Incluido en la Edición Piloto por \(FreeTierPolicy.priceLabel), pago único.")
+            Text(L("Included in the Pilot Edition for %@, one-time payment.", FreeTierPolicy.priceLabel))
                 .font(.aireEditorial(12))
                 .foregroundStyle(Theme.textSecondary)
             AirePrimaryButton(
-                title: "Ver la Edición Piloto · \(FreeTierPolicy.priceLabel)",
+                title: L("See the Pilot Edition · %@", FreeTierPolicy.priceLabel),
                 systemImage: "ticket.fill",
                 height: 35,
                 fontSize: 11,
@@ -1037,11 +1056,11 @@ private struct AlertsSettingsSection: View {
 
     private var inactiveCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SettingsCardHeader(systemImage: "moon.zzz.fill", title: "Apps inactivas", tint: Theme.brass)
+            SettingsCardHeader(systemImage: "moon.zzz.fill", title: L("Idle apps"), tint: Theme.brass)
 
             SettingRow(
-                "Detectar apps inactivas",
-                subtitle: "Una app inactiva está abierta pero no es la que tienes en primer plano. Aire de TarsisTools mide el tiempo desde que deja de estar activa y te avisa si además consume memoria."
+                L("Detect idle apps"),
+                subtitle: L("An idle app is open but is not the one in the foreground. Aire measures the time since it stopped being active and alerts you if it also uses memory.")
             ) {
                 AireSwitch(isOn: $prefs.inactiveAlertsEnabled, accent: prefs.accent)
             }
@@ -1049,15 +1068,15 @@ private struct AlertsSettingsSection: View {
             DividerLine()
 
             SettingRow(
-                "Tiempo de inactividad",
-                subtitle: "Cuánto tiempo debe pasar antes de considerar que una app está desperdiciando memoria."
+                L("Idle time"),
+                subtitle: L("How long must pass before an app is considered to be wasting memory.")
             ) {
                 Picker("", selection: $prefs.inactivityMinutes) {
-                    Text("5 minutos").tag(5.0)
-                    Text("10 minutos").tag(10.0)
-                    Text("15 minutos").tag(15.0)
-                    Text("30 minutos").tag(30.0)
-                    Text("1 hora").tag(60.0)
+                    Text(L("5 minutes")).tag(5.0)
+                    Text(L("10 minutes")).tag(10.0)
+                    Text(L("15 minutes")).tag(15.0)
+                    Text(L("30 minutes")).tag(30.0)
+                    Text(L("1 hour")).tag(60.0)
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -1069,8 +1088,8 @@ private struct AlertsSettingsSection: View {
             DividerLine()
 
             SettingRow(
-                "Consumo mínimo",
-                subtitle: "Ignora las apps inactivas que usan poca memoria para no generar avisos molestos."
+                L("Minimum usage"),
+                subtitle: L("Ignore idle apps that use little memory so alerts don't become annoying.")
             ) {
                 Picker("", selection: $prefs.inactiveMinMemoryMB) {
                     Text("100 MB").tag(100.0)
@@ -1093,7 +1112,7 @@ private struct AlertsSettingsSection: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(Theme.textTertiary)
                     .padding(.top, 1)
-                Text("Mientras los avisos estén activos, Aire de TarsisTools revisa las apps cada 30 s aunque el panel esté cerrado. Las apps del sistema nunca generan avisos.")
+                Text(L("While alerts are active, Aire checks apps every 30 s even when the panel is closed. System apps never generate alerts."))
                     .font(.aireBody(11, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .lineSpacing(1.6)
@@ -1107,11 +1126,11 @@ private struct AlertsSettingsSection: View {
 
     private var notificationsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SettingsCardHeader(systemImage: "bell.badge.fill", title: "Notificaciones", tint: Theme.brass)
+            SettingsCardHeader(systemImage: "bell.badge.fill", title: L("Notifications"), tint: Theme.brass)
 
             SettingRow(
-                "Avisarme también fuera de Aire",
-                subtitle: "Envía una notificación al Centro de notificaciones con acciones para cerrar la app o ignorarla. El aviso dentro del panel aparece siempre."
+                L("Also notify me outside Aire"),
+                subtitle: L("Sends a notification to Notification Center with actions to close or ignore the app. The alert inside the panel always appears.")
             ) {
                 AireSwitch(isOn: $prefs.notificationsEnabled, accent: prefs.accent)
             }
@@ -1120,7 +1139,7 @@ private struct AlertsSettingsSection: View {
 
             HStack(alignment: .center, spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Permiso de macOS")
+                    Text(L("macOS permission"))
                         .font(.aireBody(12.2, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Text(notificationStatusDetail)
@@ -1138,15 +1157,15 @@ private struct AlertsSettingsSection: View {
     private var notificationStatusDetail: String {
         switch notificationStatus {
         case .authorized, .provisional:
-            return "Aire de TarsisTools puede mostrar notificaciones locales en este Mac."
+            return L("Aire can show local notifications on this Mac.")
         case .denied:
-            return "Los avisos del Centro de notificaciones están bloqueados en macOS."
+            return L("Notification Center alerts are blocked in macOS.")
         case .notDetermined:
-            return "Todavía no se ha pedido permiso. Se pedirá la primera vez que haga falta."
+            return L("Permission has not been requested yet. It will be requested the first time it is needed.")
         case .ephemeral:
-            return "Permiso temporal concedido."
+            return L("Temporary permission granted.")
         @unknown default:
-            return "Estado de permiso desconocido."
+            return L("Unknown permission status.")
         }
     }
 
@@ -1156,18 +1175,18 @@ private struct AlertsSettingsSection: View {
         case .authorized, .provisional:
             HStack(spacing: 5) {
                 Circle().fill(Theme.success).frame(width: 6, height: 6)
-                Text("Concedido")
+                Text(L("Granted"))
                     .font(.aireLabel(9.5, weight: .bold))
                     .textCase(.uppercase)
                     .tracking(0.5)
                     .foregroundStyle(Theme.success)
             }
         case .denied:
-            AireSecondaryButton(title: "Abrir Ajustes", systemImage: "arrow.up.right.square", height: 30, fontSize: 10, horizontalPadding: 10) {
+            AireSecondaryButton(title: L("Open Settings"), systemImage: "arrow.up.right.square", height: 30, fontSize: 10, horizontalPadding: 10) {
                 NotificationService.shared.openSystemNotificationSettings()
             }
         case .notDetermined:
-            AireSecondaryButton(title: "Permitir…", systemImage: "bell.fill", tint: Theme.brass, height: 30, fontSize: 10, horizontalPadding: 10) {
+            AireSecondaryButton(title: L("Allow…"), systemImage: "bell.fill", tint: Theme.brass, height: 30, fontSize: 10, horizontalPadding: 10) {
                 Task {
                     notificationStatus = await NotificationService.shared.requestAuthorization()
                 }
@@ -1186,7 +1205,7 @@ private struct AlertsSettingsSection: View {
     private var ignoredCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center, spacing: 8) {
-                SettingsCardHeader(systemImage: "eye.slash.fill", title: "Apps ignoradas", tint: Theme.brass)
+                SettingsCardHeader(systemImage: "eye.slash.fill", title: L("Ignored apps"), tint: Theme.brass)
                 Text("\(prefs.ignoredBundleIDs.count)")
                     .font(.aireData(9.5, weight: .bold))
                     .foregroundStyle(Theme.textTertiary)
@@ -1195,7 +1214,7 @@ private struct AlertsSettingsSection: View {
                     .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.surfaceMuted))
             }
 
-            Text("Aire de TarsisTools no avisará de estas apps cuando estén inactivas y tampoco las cerrará en la limpieza profunda. Puedes seguir cerrándolas a mano cuando quieras.")
+            Text(L("Aire will not alert about these apps when they are idle and will not close them in deep cleanup. You can still close them manually whenever you like."))
                 .font(.aireBody(11, weight: .medium))
                 .foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -1206,7 +1225,7 @@ private struct AlertsSettingsSection: View {
                     Image(systemName: "checkmark.circle")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(Theme.textTertiary)
-                    Text("No has ignorado ninguna app.")
+                    Text(L("You haven't ignored any app."))
                         .font(.aireBody(11.5, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                     Spacer()
@@ -1224,10 +1243,10 @@ private struct AlertsSettingsSection: View {
             }
 
             HStack(spacing: 10) {
-                AireSecondaryButton(title: "Añadir app…", systemImage: "plus", tint: Theme.brass, height: 31, fontSize: 10.2, horizontalPadding: 11) {
+                AireSecondaryButton(title: L("Add app…"), systemImage: "plus", tint: Theme.brass, height: 31, fontSize: 10.2, horizontalPadding: 11) {
                     addIgnoredApps()
                 }
-                Text("También desde el menú contextual de cada app en la torre de control.")
+                Text(L("You can also do this from each app's context menu in the control tower."))
                     .font(.aireBody(10.5, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
                     .lineLimit(2)
@@ -1239,9 +1258,9 @@ private struct AlertsSettingsSection: View {
 
     private func addIgnoredApps() {
         let panel = NSOpenPanel()
-        panel.title = "Ignorar apps"
-        panel.message = "Elige las apps de las que no quieres recibir avisos de inactividad."
-        panel.prompt = "Ignorar"
+        panel.title = L("Ignore apps")
+        panel.message = L("Choose the apps you don't want to receive idle alerts for.")
+        panel.prompt = L("Ignore")
         panel.allowedContentTypes = [.applicationBundle]
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
@@ -1297,7 +1316,7 @@ private struct IgnoredAppRow: View {
                     .truncationMode(.middle)
             }
             Spacer(minLength: 6)
-            IconButton(systemImage: "trash", help: "Dejar de ignorar \(details.name)", size: 26, tint: Theme.textSecondary, action: onRemove)
+            IconButton(systemImage: "trash", help: L("Stop ignoring %@", details.name), size: 26, tint: Theme.textSecondary, action: onRemove)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 5)
@@ -1335,26 +1354,26 @@ private struct LicenseSettingsSection: View {
             HStack(alignment: .top, spacing: 12) {
                 BrandMark(size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    AireOverline(text: "Edición Piloto · Licencia perpetua", size: 8.2)
-                    Text("¡Buen viento, piloto!")
+                    AireOverline(text: L("Pilot Edition · Perpetual license"), size: 8.2)
+                    Text(L("Clear skies, pilot!"))
                         .font(.aireDisplay(20, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
-                    Text("Aire de TarsisTools está desbloqueado en este Mac.")
+                    Text(L("Aire is unlocked on this Mac."))
                         .font(.aireEditorial(12.2))
                         .foregroundStyle(Theme.textSecondary)
                 }
                 Spacer(minLength: 4)
-                ProTag(text: "ACTIVA")
+                ProTag(text: L("ACTIVE"))
             }
 
             OrnamentRule()
 
             VStack(spacing: 8) {
-                licenseInfoRow("Titular", info.email.isEmpty ? "Cuenta de Polar" : info.email)
-                licenseInfoRow("Este Mac", "Activación \(String(info.activationID.prefix(8)))…")
-                licenseInfoRow("Última validación", Self.dateFormatter.string(from: info.lastValidatedAt))
-                licenseInfoRow("Gracia sin conexión", "\(LicenseManager.offlineGraceDaysRemaining(since: info.lastValidatedAt)) de \(AppConfig.offlineGraceDays) días restantes")
-                licenseInfoRow("Equipos incluidos", "Hasta \(AppConfig.activationLimit) Macs con la misma clave")
+                licenseInfoRow(L("Licensee"), info.email.isEmpty ? L("Polar account") : info.email)
+                licenseInfoRow(L("This Mac"), L("Activation %@…", String(info.activationID.prefix(8))))
+                licenseInfoRow(L("Last validation"), Self.dateFormatter.string(from: info.lastValidatedAt))
+                licenseInfoRow(L("Offline grace"), L("%ld of %ld days remaining", LicenseManager.offlineGraceDaysRemaining(since: info.lastValidatedAt), AppConfig.offlineGraceDays))
+                licenseInfoRow(L("Included computers"), L("Up to %ld Macs with the same key", AppConfig.activationLimit))
             }
             .padding(10)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.surfaceMuted.opacity(0.45)))
@@ -1365,11 +1384,11 @@ private struct LicenseSettingsSection: View {
             }
 
             HStack(spacing: 8) {
-                AireSecondaryButton(title: "Revalidar ahora", systemImage: "arrow.clockwise", height: 32, fontSize: 10.2, horizontalPadding: 11) {
+                AireSecondaryButton(title: L("Revalidate now"), systemImage: "arrow.clockwise", height: 32, fontSize: 10.2, horizontalPadding: 11) {
                     Task { await model.revalidateLicense() }
                 }
                 .disabled(model.isLicenseBusy)
-                AireSecondaryButton(title: "Desactivar este Mac", systemImage: "rectangle.portrait.and.arrow.right", tint: Theme.danger, height: 32, fontSize: 10.2, horizontalPadding: 11) {
+                AireSecondaryButton(title: L("Deactivate this Mac"), systemImage: "rectangle.portrait.and.arrow.right", tint: Theme.danger, height: 32, fontSize: 10.2, horizontalPadding: 11) {
                     Task { await model.deactivateLicense() }
                 }
                 .disabled(model.isLicenseBusy)
@@ -1380,7 +1399,7 @@ private struct LicenseSettingsSection: View {
                 Spacer(minLength: 0)
             }
 
-            Text("Al desactivar este Mac, la activación se libera en Polar para que puedas usar la misma clave en otro equipo. La clave y la fecha de validación se guardan en el Llavero de macOS.")
+            Text(L("Deactivating this Mac releases the activation in Polar so you can use the same key on another computer. The key and validation date are stored in the macOS Keychain."))
                 .font(.aireBody(10.5, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .lineSpacing(1.6)
@@ -1412,12 +1431,12 @@ private struct LicenseSettingsSection: View {
             HStack(alignment: .top, spacing: 12) {
                 BrandMark(size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    AireOverline(text: "Plan gratuito", size: 8.2)
-                    Text("Tu cabina está lista para el primer vuelo")
+                    AireOverline(text: L("Free plan"), size: 8.2)
+                    Text(L("Your cockpit is ready for its first flight"))
                         .font(.aireDisplay(18.5, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Incluye monitor en la barra de menús, altímetro, desglose completo, cierre manual de apps y \(FreeTierPolicy.dailyQuickCleanLimit) liberaciones rápidas de caché al día.")
+                    Text(L("Includes menu bar monitor, altimeter, full breakdown, manual app closing and %ld quick cache releases per day.", FreeTierPolicy.dailyQuickCleanLimit))
                         .font(.aireEditorial(12))
                         .foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1432,7 +1451,7 @@ private struct LicenseSettingsSection: View {
                     Text(FreeTierPolicy.priceLabel)
                         .font(.aireDisplay(36, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
-                    Text("PAGO ÚNICO · SIN SUSCRIPCIÓN")
+                    Text(L("ONE-TIME PAYMENT · NO SUBSCRIPTION"))
                         .font(.aireLabel(7.8, weight: .bold))
                         .tracking(1.0)
                         .foregroundStyle(Theme.brass)
@@ -1441,13 +1460,13 @@ private struct LicenseSettingsSection: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
-                        ProTag(text: "EDICIÓN PILOTO")
-                        Text("HASTA \(AppConfig.activationLimit) MACS")
+                        ProTag(text: L("PILOT EDITION"))
+                        Text(L("UP TO %ld MACS", AppConfig.activationLimit))
                             .font(.aireLabel(8, weight: .bold))
                             .tracking(0.9)
                             .foregroundStyle(Theme.brass)
                     }
-                    Text("Liberaciones ilimitadas · Limpieza profunda guiada · Copiloto automático · Avisos de inactividad y notificaciones · Bitácora de vuelo · Temas, pigmentos y modo compacto.")
+                    Text(L("Unlimited releases · Guided deep cleanup · Automatic copilot · Idle alerts and notifications · Flight log · Themes, pigments and compact mode."))
                         .font(.aireBody(10.7, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .lineSpacing(1.6)
@@ -1461,9 +1480,9 @@ private struct LicenseSettingsSection: View {
             .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Theme.brass.opacity(0.25), lineWidth: 0.6).padding(3))
 
             HStack(spacing: 8) {
-                AirePrimaryButton(title: "Comprar licencia · \(FreeTierPolicy.priceLabel)", systemImage: "ticket.fill", height: 37, fontSize: 11.2, action: openPurchasePage)
+                AirePrimaryButton(title: L("Buy license · %@", FreeTierPolicy.priceLabel), systemImage: "ticket.fill", height: 37, fontSize: 11.2, action: openPurchasePage)
                     .frame(maxWidth: 280)
-                Text("Se abre la web de TarsisTools con el checkout seguro de Polar. Recibirás tu clave AIRE-… por correo.")
+                Text(L("Opens the TarsisTools website with Polar's secure checkout. You'll receive your AIRE-… key by email."))
                     .font(.aireBody(10.3, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
                     .lineSpacing(1.5)
@@ -1479,7 +1498,7 @@ private struct LicenseSettingsSection: View {
 
     private var activationCard: some View {
         VStack(alignment: .leading, spacing: 11) {
-            SettingsCardHeader(systemImage: "key.fill", title: "Activar clave de Polar", tint: Theme.brass)
+            SettingsCardHeader(systemImage: "key.fill", title: L("Activate Polar key"), tint: Theme.brass)
 
             if model.needsLicenseRevalidation || (model.licenseInfo == nil && storedCredentialsExist) {
                 HStack(alignment: .top, spacing: 8) {
@@ -1488,10 +1507,10 @@ private struct LicenseSettingsSection: View {
                         .foregroundStyle(Theme.warning)
                         .padding(.top, 1)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Tu licencia guardada necesita comprobarse con Polar")
+                        Text(L("Your saved license needs to be checked with Polar"))
                             .font(.aireBody(11.8, weight: .semibold))
                             .foregroundStyle(Theme.textPrimary)
-                        Text("La gracia sin conexión de \(AppConfig.offlineGraceDays) días ha caducado o cambió la fecha del Mac. Pulsa «Revalidar ahora» con conexión a Internet para recuperar la Edición Piloto sin volver a escribir la clave.")
+                        Text(L("The %ld-day offline grace has expired or the Mac's date changed. Click “Revalidate now” with an Internet connection to recover the Pilot Edition without re-entering the key.", AppConfig.offlineGraceDays))
                             .font(.aireBody(10.7, weight: .medium))
                             .foregroundStyle(Theme.textSecondary)
                             .lineSpacing(1.6)
@@ -1504,7 +1523,7 @@ private struct LicenseSettingsSection: View {
                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.warning.opacity(0.32), lineWidth: 0.8))
             }
 
-            Text("Si ya compraste la Edición Piloto, pega aquí la clave que empieza por AIRE- que recibiste por correo o encontrarás en el Customer Portal de Polar. Se activará en este Mac y se guardará en el Llavero.")
+            Text(L("If you already bought the Pilot Edition, paste the key starting with AIRE- that you received by email or will find in the Polar Customer Portal. It will be activated on this Mac and saved in the Keychain."))
                 .font(.aireBody(11.2, weight: .medium))
                 .foregroundStyle(Theme.textSecondary)
                 .lineSpacing(1.7)
@@ -1527,7 +1546,7 @@ private struct LicenseSettingsSection: View {
                                 .foregroundStyle(Theme.textTertiary)
                         }
                         .buttonStyle(.plain)
-                        .help("Borrar clave")
+                        .help(L("Clear key"))
                     }
                 }
                 .padding(.horizontal, 10)
@@ -1537,7 +1556,7 @@ private struct LicenseSettingsSection: View {
                 .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Theme.borderStrong.opacity(0.75), lineWidth: 1))
 
                 AirePrimaryButton(
-                    title: "Activar licencia",
+                    title: L("Activate license"),
                     systemImage: "checkmark.seal.fill",
                     isWorking: model.isLicenseBusy,
                     height: 36,
@@ -1549,7 +1568,7 @@ private struct LicenseSettingsSection: View {
                 .opacity(keyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.55 : 1)
 
                 if (model.needsLicenseRevalidation || storedCredentialsExist) && model.licenseInfo == nil {
-                    AireSecondaryButton(title: "Revalidar ahora", systemImage: "arrow.clockwise", height: 36, fontSize: 10.5, horizontalPadding: 11) {
+                    AireSecondaryButton(title: L("Revalidate now"), systemImage: "arrow.clockwise", height: 36, fontSize: 10.5, horizontalPadding: 11) {
                         Task { await model.revalidateLicense() }
                     }
                     .disabled(model.isLicenseBusy)
@@ -1561,7 +1580,7 @@ private struct LicenseSettingsSection: View {
                 feedback(message, isError: true)
             }
 
-            Text("La validación se realiza contra la API pública de licencias de Polar (api.polar.sh). Sin conexión, la licencia sigue activa durante \(AppConfig.offlineGraceDays) días desde la última comprobación. ¿Problemas con tu clave? Escribe a \(AppConfig.supportEmail).")
+            Text(L("Validation is performed against Polar's public license API (api.polar.sh). Offline, the license stays active for %ld days from the last check. Key problems? Email %@.", AppConfig.offlineGraceDays, AppConfig.supportEmail))
                 .font(.aireBody(10.4, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .lineSpacing(1.6)
@@ -1576,20 +1595,20 @@ private struct LicenseSettingsSection: View {
                 Image(systemName: "building.columns.fill")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Theme.brass)
-                Text("Compra protegida · Polar Software, Inc. (Merchant of Record)")
+                Text(L("Protected purchase · Polar Software, Inc. (Merchant of Record)"))
                     .font(.aireBody(11.8, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
             }
-            Text("Polar actúa como vendedor legal y Merchant of Record: procesa el pago, calcula los impuestos aplicables, emite el recibo y entrega la clave de licencia. Precio de lanzamiento: \(FreeTierPolicy.priceLabel) en euros, pago único. Reembolso voluntario de 14 días conforme a la política de reembolsos de TarsisTools. Soporte técnico: \(AppConfig.supportEmail).")
+            Text(L("Polar acts as the legal seller and Merchant of Record: it processes payment, calculates applicable taxes, issues the receipt and delivers the license key. Launch price: %@ in euros, one-time payment. Voluntary 14-day refund under the TarsisTools refund policy. Technical support: %@.", FreeTierPolicy.priceLabel, AppConfig.supportEmail))
                 .font(.aireBody(10.8, weight: .medium))
                 .foregroundStyle(Theme.textSecondary)
                 .lineSpacing(1.7)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
-                AireSecondaryButton(title: "Términos de venta", systemImage: "doc.text", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/terms.html") }
-                AireSecondaryButton(title: "Privacidad", systemImage: "hand.raised", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/privacy.html") }
-                AireSecondaryButton(title: "Reembolsos", systemImage: "arrow.uturn.backward", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/refunds.html") }
-                AireSecondaryButton(title: "Soporte", systemImage: "envelope", height: 29, fontSize: 9.6, horizontalPadding: 10) {
+                AireSecondaryButton(title: L("Terms of Sale"), systemImage: "doc.text", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/terms.html") }
+                AireSecondaryButton(title: L("Privacy"), systemImage: "hand.raised", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/privacy.html") }
+                AireSecondaryButton(title: L("Refunds"), systemImage: "arrow.uturn.backward", height: 29, fontSize: 9.6, horizontalPadding: 10) { openWeb("legal/refunds.html") }
+                AireSecondaryButton(title: L("Support"), systemImage: "envelope", height: 29, fontSize: 9.6, horizontalPadding: 10) {
                     if let url = URL(string: "mailto:\(AppConfig.supportEmail)") { NSWorkspace.shared.open(url) }
                 }
             }
@@ -1632,13 +1651,13 @@ private struct LicenseSettingsSection: View {
         }
     }
 
-    private static let dateFormatter: DateFormatter = {
+    private static var dateFormatter: DateFormatter {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "es_ES")
+        formatter.locale = L10n.locale
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
         return formatter
-    }()
+    }
 }
 
 // MARK: - Acerca de
@@ -1653,19 +1672,19 @@ private struct AboutSettingsSection: View {
             VStack(spacing: 8) {
                 BrandMark(size: 68)
                     .padding(.top, 2)
-                AireOverline(text: "TarsisTools · Aeronáutica de memoria", size: 8.2)
-                Text("Aire de TarsisTools")
+                AireOverline(text: L("TarsisTools · Aeronautics of memory"), size: 8.2)
+                Text("Aire")
                     .font(.aireDisplay(23, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(AppInfo.versionLine + " · Edición Piloto")
+                Text(L("%@ · Pilot Edition", AppInfo.versionLine))
                     .font(.aireBody(10.8, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
-                Text("Tu Mac, con espacio para respirar.")
+                Text(L("Your Mac, with room to breathe."))
                     .font(.aireEditorial(14, weight: .semibold))
                     .foregroundStyle(Theme.oxblood)
-                Text("Un monitor y optimizador de memoria para macOS con cabina de aviación de los años veinte. Mira dónde va tu RAM, detecta apps inactivas y libera cachés solo cuando lo necesitas. Plan gratuito generoso y Edición Piloto de pago único.")
+                Text(L("A memory monitor and optimizer for macOS with a 1920s aviation cockpit. See where your RAM goes, spot idle apps and purge caches only when you need to. A generous free plan and a one-time Pilot Edition."))
                     .font(.aireBody(11.6, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.center)
@@ -1680,28 +1699,28 @@ private struct AboutSettingsSection: View {
             .overlay(RoundedRectangle(cornerRadius: 7.5, style: .continuous).strokeBorder(Theme.brass.opacity(0.3), lineWidth: 0.6).padding(3.5))
 
             HStack(alignment: .top, spacing: 10) {
-                AboutFeatureCard(systemImage: "lock.shield.fill", title: "100 % local", text: "Sin cuentas, telemetría ni publicidad. Solo Polar para licencias.", tint: Theme.success, brass: Theme.brass)
-                AboutFeatureCard(systemImage: "cpu", title: "Nativo", text: "Swift, SwiftUI y AppKit. Sin Electron ni dependencias externas.", tint: Theme.brass, brass: Theme.brass)
-                AboutFeatureCard(systemImage: "bolt.fill", title: "Eficiente", text: "Lee el kernel directamente, sin lanzar top ni ps.", tint: Theme.oxblood, brass: Theme.brass)
+                AboutFeatureCard(systemImage: "lock.shield.fill", title: L("100 % local"), text: L("No accounts, telemetry or ads. Polar only for licenses."), tint: Theme.success, brass: Theme.brass)
+                AboutFeatureCard(systemImage: "cpu", title: L("Native"), text: L("Swift, SwiftUI and AppKit. No Electron or external dependencies."), tint: Theme.brass, brass: Theme.brass)
+                AboutFeatureCard(systemImage: "bolt.fill", title: L("Efficient"), text: L("Reads the kernel directly, without launching top or ps."), tint: Theme.oxblood, brass: Theme.brass)
             }
 
             VStack(alignment: .leading, spacing: 11) {
-                SettingsCardHeader(systemImage: "keyboard.fill", title: "Atajos de cabina", tint: Theme.brass)
-                shortcutRow("Abrir o cerrar Aire de TarsisTools", keys: ["⌥", "⌘", "M"])
-                shortcutRow("Abrir Ajustes", keys: ["⌘", ","])
-                shortcutRow("Cerrar la ventana activa", keys: ["⌘", "W"])
-                shortcutRow("Salir de Aire de TarsisTools", keys: ["⌘", "Q"])
+                SettingsCardHeader(systemImage: "keyboard.fill", title: L("Cockpit shortcuts"), tint: Theme.brass)
+                shortcutRow(L("Open or close Aire"), keys: ["⌥", "⌘", "M"])
+                shortcutRow(L("Open Settings"), keys: ["⌘", ","])
+                shortcutRow(L("Close the active window"), keys: ["⌘", "W"])
+                shortcutRow(L("Quit Aire"), keys: ["⌘", "Q"])
             }
             .cardStyle(padding: 15)
 
             VStack(alignment: .leading, spacing: 9) {
-                SettingsCardHeader(systemImage: "hand.raised.fill", title: "Privacidad y atribución", tint: Theme.brass)
-                Text("Aire de TarsisTools es una obra de TarsisTools. No envía datos a ningún servidor, no incluye analítica ni publicidad y no requiere permisos de Accesibilidad. Tus preferencias se guardan solo en tu Mac. La única conexión de red ocurre cuando activas, revalidas o desactivas una licencia contra la API de Polar; las compras las procesa Polar Software, Inc. como Merchant of Record. La limpieza de cachés usa la utilidad purge incluida en macOS y siempre te pide autorización.")
+                SettingsCardHeader(systemImage: "hand.raised.fill", title: L("Privacy and attribution"), tint: Theme.brass)
+                Text(L("Aire is a work by TarsisTools. It sends no data to any server, includes no analytics or advertising and requires no Accessibility permissions. Your preferences are stored only on your Mac. The only network connection happens when you activate, revalidate or deactivate a license against Polar's API; purchases are processed by Polar Software, Inc. as Merchant of Record. Cache cleanup uses the purge utility included in macOS and always asks for your authorization."))
                     .font(.aireBody(11.2, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
                     .lineSpacing(1.8)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("© 2026 TarsisTools · Aire de TarsisTools · Soporte: \(AppConfig.supportEmail)")
+                Text(L("© 2026 TarsisTools · Aire · Support: %@", AppConfig.supportEmail))
                     .font(.aireBody(10.2, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
             }
@@ -1709,7 +1728,7 @@ private struct AboutSettingsSection: View {
 
             HStack {
                 AireSecondaryButton(
-                    title: "Restablecer todos los ajustes",
+                    title: L("Reset all settings"),
                     systemImage: "arrow.counterclockwise",
                     tint: Theme.danger,
                     height: 31,
@@ -1717,17 +1736,17 @@ private struct AboutSettingsSection: View {
                     action: { showResetConfirm = true }
                 )
                 Spacer()
-                Text("Hecho para macOS 13 o posterior")
+                Text(L("Made for macOS 13 or later"))
                     .font(.aireBody(10.2, weight: .medium))
                     .foregroundStyle(Theme.textTertiary)
             }
             .padding(.horizontal, 2)
         }
-        .alert("¿Restablecer los ajustes?", isPresented: $showResetConfirm) {
-            Button("Cancelar", role: .cancel) {}
-            Button("Restablecer", role: .destructive) { prefs.reset() }
+        .alert(L("Reset settings?"), isPresented: $showResetConfirm) {
+            Button(L("Cancel"), role: .cancel) {}
+            Button(L("Reset"), role: .destructive) { prefs.reset() }
         } message: {
-            Text("Se restaurarán los valores predeterminados de Aire de TarsisTools. No se cambian la licencia, el inicio automático ni los permisos de macOS.")
+            Text(L("Aire's default settings will be restored. The license, launch at login and macOS permissions are not changed."))
         }
     }
 

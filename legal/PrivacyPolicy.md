@@ -1,11 +1,11 @@
-# Política de privacidad — Aire de TarsisTools
+# Política de privacidad — Aire
 
-**Versión:** 1.0 · **Fecha:** 19 de diciembre de 2026
-**Responsable:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire de TarsisTools para macOS
+**Versión:** 1.1 · **Fecha:** 19 de diciembre de 2026
+**Responsable:** TarsisTools (`tarsistools@gmail.com`) · **Producto:** Aire para macOS
 
 ## 1. Resumen
 
-**Aire de TarsisTools es una aplicación local-first.** No incluye telemetría, analítica, publicidad, píxeles de seguimiento ni cuentas de usuario. No creamos perfiles sobre ti ni vendemos datos.
+**Aire es una aplicación local-first.** No incluye telemetría, analítica, publicidad, píxeles de seguimiento ni cuentas de usuario. No creamos perfiles sobre ti ni vendemos datos.
 
 La única conexión de red que realiza la App ocurre cuando **tú** activas, revalidas o desactivas una licencia de la Edición Piloto: la App envía la clave y los datos técnicos necesarios a la API pública de licencias de **Polar Software, Inc.** (`https://api.polar.sh`). La compra se gestiona en el sitio web de TarsisTools y en el checkout de Polar.
 
@@ -25,7 +25,7 @@ La App no accede a tus documentos, contactos, ubicación, cámara, micrófono, p
 Polar Software, Inc. actúa como **Merchant of Record** y responsable independiente del tratamiento de los datos de compra. Al comprar o validar una licencia se tratan:
 
 - **Compra:** nombre y correo electrónico, país, datos de facturación, método de pago, importe, impuestos e historial de pedidos. Los datos completos de la tarjeta los procesa el proveedor de pagos de Polar; TarsisTools no los recibe.
-- **Activación y validación:** clave de licencia, identificador de la organización de Polar, etiqueta del dispositivo («Aire de TarsisTools on macOS»), identificador de activación, dirección IP y marcas de tiempo.
+- **Activación y validación:** clave de licencia, identificador de la organización de Polar, etiqueta del dispositivo («Aire on macOS»), identificador de activación, dirección IP y marcas de tiempo.
 - **Soporte:** los datos que decidas incluir en tus correos a `tarsistools@gmail.com`.
 
 La App no envía a Polar el contenido de tus apps, las métricas de memoria ni tus preferencias. Polar puede tratar estos datos conforme a su propia [política de privacidad](https://polar.sh/legal/privacy).

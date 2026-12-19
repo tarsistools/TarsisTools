@@ -50,7 +50,7 @@ struct HeaderProButton: View {
 
     var body: some View {
         if model.isPro {
-            ProTag(text: "PILOTO")
+            ProTag(text: L("PILOT"))
         } else {
             Button(action: { model.presentPaywall(.pilotEdition) }) {
                 HStack(spacing: 3.5) {
@@ -67,8 +67,8 @@ struct HeaderProButton: View {
                 .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Theme.brass.opacity(0.7), lineWidth: 0.7))
             }
             .buttonStyle(.plain)
-            .help("Edición Piloto: \(FreeTierPolicy.priceLabel) · pago único")
-            .accessibilityLabel("Desbloquear Edición Piloto")
+            .help(L("Pilot Edition: %@ · one-time payment", FreeTierPolicy.priceLabel))
+            .accessibilityLabel(L("Unlock Pilot Edition"))
         }
     }
 }
@@ -83,7 +83,7 @@ struct PilotUpgradeButton: View {
             HStack(spacing: 4) {
                 Image(systemName: "ticket.fill")
                     .font(.system(size: 8, weight: .bold))
-                Text("Hazte piloto · \(FreeTierPolicy.priceLabel)")
+                Text(L("Become a pilot · %@", FreeTierPolicy.priceLabel))
                     .font(.aireLabel(8.6, weight: .bold))
                     .textCase(.uppercase)
                     .tracking(0.5)
@@ -105,7 +105,7 @@ struct PilotUpgradeButton: View {
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
         .animation(.easeOut(duration: 0.12), value: hovering)
-        .help("Desbloquea la Edición Piloto por \(FreeTierPolicy.priceLabel), pago único")
+        .help(L("Unlock the Pilot Edition for %@, one-time payment", FreeTierPolicy.priceLabel))
     }
 }
 
@@ -155,12 +155,12 @@ struct DetailedPopoverView: View {
         HStack(spacing: 8) {
             BrandMark(size: 30)
             VStack(alignment: .leading, spacing: 0.5) {
-                Text("Aire de TarsisTools")
+                Text("Aire")
                     .font(.aireDisplay(14.5, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.82)
-                Text("AERONÁUTICA DE MEMORIA")
+                Text(L("AERONAUTICS OF MEMORY"))
                     .font(.aireLabel(7.4, weight: .bold))
                     .tracking(1.25)
                     .foregroundStyle(Theme.brass)
@@ -173,7 +173,7 @@ struct DetailedPopoverView: View {
 
             IconButton(
                 systemImage: "rectangle.compress.vertical",
-                help: "Modo compacto (Edición Piloto)",
+                help: L("Compact mode (Pilot Edition)"),
                 size: 27,
                 action: {
                     if model.isPro {
@@ -185,7 +185,7 @@ struct DetailedPopoverView: View {
             )
             IconButton(
                 systemImage: "gearshape",
-                help: "Ajustes (⌘,)",
+                help: L("Settings (⌘,)"),
                 size: 27,
                 action: { model.openSettings() }
             )
@@ -207,12 +207,12 @@ struct DetailedPopoverView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     AireOverline(
-                        text: active?.message ?? "Altímetro de memoria",
+                        text: active?.message ?? L("Memory altimeter"),
                         tint: busy ? prefs.accent.primary : Theme.brass,
                         size: 8.1
                     )
 
-                    Text("MEMORIA DISPONIBLE")
+                    Text(L("MEMORY AVAILABLE"))
                         .font(.aireLabel(8.8, weight: .bold))
                         .tracking(1.05)
                         .foregroundStyle(Theme.textSecondary)
@@ -224,7 +224,7 @@ struct DetailedPopoverView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
 
-                    Text("de \(MemoryFormat.bytes(model.snapshot.total)) · \(model.snapshot.availablePercentRounded) % libre")
+                    Text(L("%@ of %@ · %ld %% free", MemoryFormat.bytes(model.snapshot.available), MemoryFormat.bytes(model.snapshot.total), model.snapshot.availablePercentRounded))
                         .font(.aireBody(10.6, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
@@ -233,12 +233,12 @@ struct DetailedPopoverView: View {
                     HStack(spacing: 6) {
                         StatusPill(severity: model.severity)
                         if model.isPro {
-                            ProTag(text: "PILOTO", outlined: true)
+                            ProTag(text: L("PILOT"), outlined: true)
                         }
                     }
                     .padding(.top, 3)
 
-                    Text(busy ? "Puedes seguir usando tu Mac con normalidad." : model.insight.message)
+                    Text(busy ? L("You can keep using your Mac as usual.") : model.insight.message)
                         .font(.aireEditorial(11.4))
                         .foregroundStyle(Theme.textSecondary)
                         .lineSpacing(1.4)
@@ -251,7 +251,7 @@ struct DetailedPopoverView: View {
 
             HStack(spacing: 7) {
                 AirePrimaryButton(
-                    title: busy ? primaryBusyLabel : "Liberar memoria",
+                    title: busy ? primaryBusyLabel : L("Free memory"),
                     systemImage: "sparkles",
                     isWorking: busy,
                     progress: active?.progress,
@@ -260,34 +260,34 @@ struct DetailedPopoverView: View {
                     action: { model.quickRefresh() }
                 )
                 AireSecondaryButton(
-                    title: "Profunda",
+                    title: L("Deep clean"),
                     systemImage: model.isPro ? "bolt.fill" : "lock.fill",
                     height: 36,
                     fontSize: 10.6,
                     horizontalPadding: 10,
                     action: { model.deepRefresh() }
                 )
-                .help(model.isPro ? "Cerrar apps inactivas y vaciar las cachés del sistema" : "Limpieza profunda · Edición Piloto")
+                .help(model.isPro ? L("Close idle apps and purge system caches") : L("Deep cleanup · Pilot Edition"))
             }
         }
         .cardStyle(padding: 11, cornerRadius: 12)
     }
 
     private var primaryBusyLabel: String {
-        active?.kind == .deep ? "Optimizando" : "Liberando memoria"
+        active?.kind == .deep ? L("Optimizing") : L("Freeing memory")
     }
 
     private var breakdownCard: some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 1) {
-                    AireOverline(text: "Carga a bordo", size: 7.6)
-                    Text("Desglose de memoria")
+                    AireOverline(text: L("On-board load"), size: 7.6)
+                    Text(L("Memory breakdown"))
                         .font(.aireDisplay(12.2, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                 }
                 Spacer()
-                Text("TOTAL \(MemoryFormat.bytes(model.snapshot.total))")
+                Text(L("TOTAL %@", MemoryFormat.bytes(model.snapshot.total)))
                     .font(.aireLabel(8.4, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(Theme.textTertiary)
@@ -303,8 +303,8 @@ struct DetailedPopoverView: View {
         VStack(spacing: 0) {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 1) {
-                    AireOverline(text: "Registro de a bordo", size: 7.6)
-                    Text("Apps con más memoria")
+                    AireOverline(text: L("On-board log"), size: 7.6)
+                    Text(L("Top memory apps"))
                         .font(.aireDisplay(12.2, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -322,7 +322,7 @@ struct DetailedPopoverView: View {
                 HStack(spacing: 8) {
                     DecoSpinner(color: Theme.brass, lineWidth: 1.5)
                         .frame(width: 13, height: 13)
-                    Text("Leyendo las apps abiertas…")
+                    Text(L("Reading open apps…"))
                         .font(.aireBody(11.5, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -337,7 +337,7 @@ struct DetailedPopoverView: View {
                     .padding(.horizontal, 4)
                     .padding(.vertical, 3)
                 PopoverLinkButton(
-                    title: model.apps.count > hogLimit ? "Ver todas las apps (\(model.apps.count))" : "Abrir torre de control",
+                    title: model.apps.count > hogLimit ? L("See all apps (%ld)", model.apps.count) : L("Open control tower"),
                     action: { model.openDashboard() }
                 )
             }
@@ -347,7 +347,7 @@ struct DetailedPopoverView: View {
 
     private var appsCountLabel: String {
         let count = model.apps.count
-        return count == 1 ? "1 abierta" : "\(count) abiertas"
+        return count == 1 ? L("1 open") : L("%ld open", count)
     }
 
     private var footer: some View {
@@ -355,7 +355,7 @@ struct DetailedPopoverView: View {
             Circle()
                 .fill(busy ? Theme.warning : Theme.success)
                 .frame(width: 5, height: 5)
-            Text(busy ? "Limpiando memoria…" : MemoryFormat.relativeUpdate(seconds: Date().timeIntervalSince(model.snapshot.timestamp)))
+            Text(busy ? L("Cleaning memory…") : MemoryFormat.relativeUpdate(seconds: Date().timeIntervalSince(model.snapshot.timestamp)))
                 .font(.aireBody(10, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .lineLimit(1)
@@ -363,13 +363,13 @@ struct DetailedPopoverView: View {
             Spacer(minLength: 4)
 
             if model.isPro {
-                ProTag(text: "PILOTO", outlined: true)
+                ProTag(text: L("PILOT"), outlined: true)
             } else {
-                Text("Gratis · \(model.remainingFreeCleans)/3 hoy")
+                Text(L("Free · %ld/3 today", model.remainingFreeCleans))
                     .font(.aireBody(9.6, weight: .semibold))
                     .foregroundStyle(model.canUseFreeQuickClean ? Theme.textSecondary : Theme.danger)
                     .lineLimit(1)
-                    .help("El plan gratuito incluye 3 liberaciones rápidas de caché al día. La cuota se reinicia a medianoche.")
+                    .help(L("The free plan includes 3 quick cache releases per day. The quota resets at midnight."))
                 PilotUpgradeButton { model.presentPaywall(.pilotEdition) }
             }
 
@@ -382,8 +382,8 @@ struct DetailedPopoverView: View {
                     .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(Theme.border, lineWidth: 0.8))
             }
             .buttonStyle(.plain)
-            .help("Leer memoria y apps ahora")
-            .accessibilityLabel("Actualizar lectura")
+            .help(L("Read memory and apps now"))
+            .accessibilityLabel(L("Refresh reading"))
         }
         .padding(.horizontal, 4)
         .padding(.top, 1)
@@ -436,12 +436,12 @@ struct CompactPopoverView: View {
             HStack(spacing: 8) {
                 BrandMark(size: 26)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Aire de TarsisTools")
+                    Text("Aire")
                         .font(.aireDisplay(13.2, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.82)
-                    Text("AERONÁUTICA DE MEMORIA")
+                    Text(L("AERONAUTICS OF MEMORY"))
                         .font(.aireLabel(6.0, weight: .bold))
                         .tracking(0.82)
                         .foregroundStyle(Theme.brass)
@@ -451,7 +451,7 @@ struct CompactPopoverView: View {
                 HeaderProButton()
                 IconButton(
                     systemImage: "rectangle.expand.vertical",
-                    help: "Vista detallada",
+                    help: L("Detailed view"),
                     size: 25,
                     action: {
                         if model.isPro {
@@ -463,7 +463,7 @@ struct CompactPopoverView: View {
                 )
                 IconButton(
                     systemImage: "gearshape",
-                    help: "Ajustes (⌘,)",
+                    help: L("Settings (⌘,)"),
                     size: 25,
                     action: { model.openSettings() }
                 )
@@ -481,11 +481,11 @@ struct CompactPopoverView: View {
                     )
                     VStack(alignment: .leading, spacing: 2) {
                         AireOverline(
-                            text: active?.message ?? "Altímetro de memoria",
+                            text: active?.message ?? L("Memory altimeter"),
                             tint: busy ? prefs.accent.primary : Theme.brass,
                             size: 7.5
                         )
-                        Text("DISPONIBLE")
+                        Text(L("AVAILABLE"))
                             .font(.aireLabel(8.2, weight: .bold))
                             .tracking(1.0)
                             .foregroundStyle(Theme.textSecondary)
@@ -494,7 +494,7 @@ struct CompactPopoverView: View {
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.78)
-                        Text("de \(MemoryFormat.bytes(model.snapshot.total)) · \(model.snapshot.availablePercentRounded) % libre")
+                        Text(L("%@ of %@ · %ld %% free", MemoryFormat.bytes(model.snapshot.available), MemoryFormat.bytes(model.snapshot.total), model.snapshot.availablePercentRounded))
                             .font(.aireBody(10, weight: .medium))
                             .foregroundStyle(Theme.textSecondary)
                             .lineLimit(1)
@@ -506,7 +506,7 @@ struct CompactPopoverView: View {
                 }
 
                 AirePrimaryButton(
-                    title: busy ? (active?.kind == .deep ? "Optimizando" : "Liberando memoria") : "Liberar memoria",
+                    title: busy ? (active?.kind == .deep ? L("Optimizing") : L("Freeing memory")) : L("Free memory"),
                     systemImage: "sparkles",
                     isWorking: busy,
                     progress: active?.progress,
@@ -517,7 +517,7 @@ struct CompactPopoverView: View {
 
                 if !model.isPro {
                     HStack(spacing: 6) {
-                        Text("Gratis · \(model.remainingFreeCleans)/3 hoy")
+                        Text(L("Free · %ld/3 today", model.remainingFreeCleans))
                             .font(.aireBody(9.6, weight: .semibold))
                             .foregroundStyle(model.canUseFreeQuickClean ? Theme.textSecondary : Theme.danger)
                             .lineLimit(1)
@@ -539,7 +539,7 @@ struct CompactPopoverView: View {
                         .resizable()
                         .interpolation(.high)
                         .frame(width: 18, height: 18)
-                    Text("Mayor uso: \(top.name)")
+                    Text(L("Top usage: %@", top.name))
                         .font(.aireBody(10.2, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
