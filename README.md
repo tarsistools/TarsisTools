@@ -108,7 +108,7 @@ Monitor y optimizador de memoria para macOS con cabina de aviación de los años
 | Gracia offline | 14 días |
 | Límite de activaciones | 2 Macs |
 
-La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppConfig`). La web mantiene el Checkout Link en su `config.js` cuando la organización de Polar esté aprobada; mientras tanto el producto se muestra en estado **freemium** (descarga gratuita disponible y lista de espera para la Edición Piloto).
+La App declara estos identificadores en `Sources/AireCore/License.swift` (`AppConfig`). La web tiene el Checkout Link activo en `config.js` → `products.aire.checkout.url` (estado efectivo `paid`): ofrece la descarga gratuita de `Aire-1.1.zip` y la compra de la Edición Piloto mediante Polar.
 
 ---
 
